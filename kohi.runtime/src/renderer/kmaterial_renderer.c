@@ -3,7 +3,6 @@
  * @copyright Kohi Game Engine is Copyright (c) Travis Vroman 2021-2026
  */
 
-
 #include "kmaterial_renderer.h"
 #include "assets/kasset_types.h"
 #include "containers/u32_bst.h"
@@ -338,7 +337,7 @@ b8 kmaterial_renderer_initialize (kmaterial_renderer *out_state, u32 max_materia
 	}
 
 	// Get the binding 0 set instances for the shaders.
-	out_state->material_standard_skinned_shader_bs_0_instance_id = kshader_acquire_binding_set_instance(out_state->material_standard_skinned_shader, 0);
+	out_state->material_standard_skinned_shader_bs_0_instance_id = kshader_acquire_binding_set_instance(out_state->material_standard_skinned_shader, MATERIAL_BINDING_SET_GLOBAL);
 
 	// lookup table for material->binding_set_instance_id
 	out_state->lookup = KNULL;
@@ -444,7 +443,7 @@ void kmaterial_renderer_apply_globals (kmaterial_renderer *state) {
 		KASSERT(kshader_system_set_wireframe(shader, (state->settings.render_mode == RENDERER_VIEW_MODE_WIREFRAME)));
 
 		// Upload the global UBO
-		kshader_set_binding_data(shader, 0, state->material_standard_skinned_shader_bs_0_instance_id, 0, 0, &state->settings, sizeof(kmaterial_settings_ubo));
+		kshader_set_binding_data(shader, MATERIAL_BINDING_SET_GLOBAL, state->material_standard_skinned_shader_bs_0_instance_id, 0, 0, &state->settings, sizeof(kmaterial_settings_ubo));
 
 		// Texture maps
 		// Shadow map - arrayed texture.
@@ -462,7 +461,7 @@ void kmaterial_renderer_apply_globals (kmaterial_renderer *state) {
 			kshader_set_binding_texture(shader, 0, state->material_standard_skinned_shader_bs_0_instance_id, 7, i, t);
 		}
 
-		kshader_apply_binding_set(shader, 0, state->material_standard_skinned_shader_bs_0_instance_id);
+		kshader_apply_binding_set(shader, MATERIAL_BINDING_SET_GLOBAL, state->material_standard_skinned_shader_bs_0_instance_id);
 	}
 
 	// TODO: Set blended shader globals
@@ -575,15 +574,15 @@ void kmaterial_renderer_bind_base (kmaterial_renderer *state, kmaterial base_mat
 		}
 
 		// Apply textures
-		kshader_set_binding_texture(shader, 1, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_BASE_COLOUR, base_colour_tex);
-		kshader_set_binding_texture(shader, 1, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_NORMAL, normal_tex);
-		kshader_set_binding_texture(shader, 1, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_METALLIC, metallic_texture);
-		kshader_set_binding_texture(shader, 1, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_ROUGHNESS, roughness_texture);
-		kshader_set_binding_texture(shader, 1, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_AO, ao_texture);
-		kshader_set_binding_texture(shader, 1, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_MRA, mra_texture);
-		kshader_set_binding_texture(shader, 1, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_EMISSIVE, emissive_texture);
+		kshader_set_binding_texture(shader, MATERIAL_BINDING_SET_INSTANCE, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_BASE_COLOUR, base_colour_tex);
+		kshader_set_binding_texture(shader, MATERIAL_BINDING_SET_INSTANCE, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_NORMAL, normal_tex);
+		kshader_set_binding_texture(shader, MATERIAL_BINDING_SET_INSTANCE, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_METALLIC, metallic_texture);
+		kshader_set_binding_texture(shader, MATERIAL_BINDING_SET_INSTANCE, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_ROUGHNESS, roughness_texture);
+		kshader_set_binding_texture(shader, MATERIAL_BINDING_SET_INSTANCE, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_AO, ao_texture);
+		kshader_set_binding_texture(shader, MATERIAL_BINDING_SET_INSTANCE, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_MRA, mra_texture);
+		kshader_set_binding_texture(shader, MATERIAL_BINDING_SET_INSTANCE, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_EMISSIVE, emissive_texture);
 
-		kshader_apply_binding_set(shader, 1, binding_set_instance_id);
+		kshader_apply_binding_set(shader, MATERIAL_BINDING_SET_INSTANCE, binding_set_instance_id);
 	} break;
 	case KMATERIAL_TYPE_WATER: {
 
@@ -599,15 +598,15 @@ void kmaterial_renderer_bind_base (kmaterial_renderer *state, kmaterial base_mat
 		FLAG_SET(mapped_mat->tex_flags, MATERIAL_STANDARD_FLAG_USE_NORMAL_TEX, true);
 
 		// NOTE: Base colour and emissive textures are not used for water, but something must be bound because it uses the same layout.
-		kshader_set_binding_texture(shader, 1, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_BASE_COLOUR, state->default_base_colour_texture);
-		kshader_set_binding_texture(shader, 1, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_NORMAL, normal_texture);
-		kshader_set_binding_texture(shader, 1, binding_set_instance_id, 0, MAT_WATER_TEX_ARRAY_IDX_REFLECTION, reflection_colour_tex);
-		kshader_set_binding_texture(shader, 1, binding_set_instance_id, 0, MAT_WATER_TEX_ARRAY_IDX_REFRACTION, refraction_colour_tex);
-		kshader_set_binding_texture(shader, 1, binding_set_instance_id, 0, MAT_WATER_TEX_ARRAY_IDX_REFRACTION_DEPTH, refraction_depth_tex);
-		kshader_set_binding_texture(shader, 1, binding_set_instance_id, 0, MAT_WATER_TEX_ARRAY_IDX_DUDV, dudv_texture);
-		kshader_set_binding_texture(shader, 1, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_EMISSIVE, state->default_texture);
+		kshader_set_binding_texture(shader, MATERIAL_BINDING_SET_INSTANCE, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_BASE_COLOUR, state->default_base_colour_texture);
+		kshader_set_binding_texture(shader, MATERIAL_BINDING_SET_INSTANCE, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_NORMAL, normal_texture);
+		kshader_set_binding_texture(shader, MATERIAL_BINDING_SET_INSTANCE, binding_set_instance_id, 0, MAT_WATER_TEX_ARRAY_IDX_REFLECTION, reflection_colour_tex);
+		kshader_set_binding_texture(shader, MATERIAL_BINDING_SET_INSTANCE, binding_set_instance_id, 0, MAT_WATER_TEX_ARRAY_IDX_REFRACTION, refraction_colour_tex);
+		kshader_set_binding_texture(shader, MATERIAL_BINDING_SET_INSTANCE, binding_set_instance_id, 0, MAT_WATER_TEX_ARRAY_IDX_REFRACTION_DEPTH, refraction_depth_tex);
+		kshader_set_binding_texture(shader, MATERIAL_BINDING_SET_INSTANCE, binding_set_instance_id, 0, MAT_WATER_TEX_ARRAY_IDX_DUDV, dudv_texture);
+		kshader_set_binding_texture(shader, MATERIAL_BINDING_SET_INSTANCE, binding_set_instance_id, 0, MAT_TEX_ARRAY_IDX_EMISSIVE, state->default_texture);
 
-		kshader_apply_binding_set(shader, 1, binding_set_instance_id);
+		kshader_apply_binding_set(shader, MATERIAL_BINDING_SET_INSTANCE, binding_set_instance_id);
 	} break;
 	case KMATERIAL_TYPE_BLENDED: {
 		shader = state->material_blended_shader;

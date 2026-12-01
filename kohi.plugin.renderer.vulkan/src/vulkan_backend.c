@@ -2245,7 +2245,7 @@ b8 vulkan_renderer_texture_blit_2d (renderer_backend_interface *backend, ktextur
 	{
 		VkImageMemoryBarrier *barrier = &before_barriers[0];
 		barrier->sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
-		barrier->oldLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+		barrier->oldLayout = VK_IMAGE_LAYOUT_UNDEFINED; // VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
 		barrier->newLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
 		barrier->srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
 		barrier->dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
@@ -2328,7 +2328,7 @@ b8 vulkan_renderer_texture_blit_2d (renderer_backend_interface *backend, ktextur
 			source_image->handle, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
 			target_image->handle, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
 			1, &blit_region,
-			VK_FILTER_LINEAR);
+			VK_FILTER_NEAREST /*VK_FILTER_LINEAR*/);
 		/* VK_END_DEBUG_LABEL(context, command_buffer->handle); */
 	}
 
@@ -2355,15 +2355,15 @@ b8 vulkan_renderer_texture_blit_2d (renderer_backend_interface *backend, ktextur
 		/* VK_END_DEBUG_LABEL(context, command_buffer->handle); */
 	}
 
-	// Transition target for presentation. NOTE: might not be needed.
-	/* {
+	// Transition target back to colour attachment.
+	{
 		// VK_BEGIN_DEBUG_LABEL(context, command_buffer->handle, "swapchain img->present", vec4_one());
 		VkImageMemoryBarrier *barrier = &after_image_barriers[1];
 		barrier->sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
 		barrier->srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
 		barrier->dstAccessMask = 0;
 		barrier->oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
-		barrier->newLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+		barrier->newLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
 		barrier->image = target_image->handle;
 		barrier->subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
 		barrier->subresourceRange.baseArrayLayer = 0;
@@ -2372,45 +2372,13 @@ b8 vulkan_renderer_texture_blit_2d (renderer_backend_interface *backend, ktextur
 		barrier->subresourceRange.levelCount = target_image->mip_levels;
 
 		// VK_END_DEBUG_LABEL(context, command_buffer->handle);
-	} */
-
-	/* // Barrier for standard vertex buffer
-	{
-		krenderbuffer vertex_buffer = renderer_renderbuffer_get(backend->frontend_state, context->standard_vertex_buffer_name);
-		vulkan_buffer *internal_vertex_buffer = &context->renderbuffers[vertex_buffer];
-		u8 index = internal_vertex_buffer->handle_count == 1 ? 0 : get_current_image_index(context);
-		VkBufferMemoryBarrier *barrier = &after_buffer_barriers[0];
-		barrier->sType = VK_STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER;
-		barrier->srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
-		barrier->dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
-		barrier->buffer = internal_vertex_buffer->infos[index].handle;
-		barrier->offset = 0;
-		barrier->size = VK_WHOLE_SIZE;
-		barrier->srcAccessMask = VK_ACCESS_MEMORY_WRITE_BIT;
-		barrier->dstAccessMask = VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT;
 	}
-
-	// Barrier for index buffer
-	{
-		krenderbuffer index_buffer = renderer_renderbuffer_get(backend->frontend_state, context->index_buffer_name);
-		vulkan_buffer *internal_index_buffer = &context->renderbuffers[index_buffer];
-		u8 index = internal_index_buffer->handle_count == 1 ? 0 : get_current_image_index(context);
-		VkBufferMemoryBarrier *barrier = &after_buffer_barriers[1];
-		barrier->sType = VK_STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER;
-		barrier->srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
-		barrier->dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
-		barrier->buffer = internal_index_buffer->infos[index].handle;
-		barrier->offset = 0;
-		barrier->size = VK_WHOLE_SIZE;
-		barrier->srcAccessMask = VK_ACCESS_MEMORY_WRITE_BIT;
-		barrier->dstAccessMask = VK_ACCESS_MEMORY_READ_BIT;
-	} */
 
 	rhi->kvkCmdPipelineBarrier(
 		command_buffer->handle,
 		VK_PIPELINE_STAGE_TRANSFER_BIT,
 		VK_PIPELINE_STAGE_VERTEX_INPUT_BIT | VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT | VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
-		0, 0, 0, 0, KNULL, /*2, after_buffer_barriers,*/ 1, after_image_barriers);
+		0, 0, 0, 0, KNULL, 2, after_image_barriers);
 
 	return true;
 }
