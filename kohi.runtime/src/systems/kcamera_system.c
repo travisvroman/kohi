@@ -39,8 +39,8 @@ typedef struct kcamera_data {
 	vec3 euler_rotation;
 	vec3 target;
 	vec3 target_forward;
-	f32 follow_distance;
-	f32 vertical_offset;
+	f32 h_offset;
+	f32 v_offset;
 
 	kcamera_type type;
 	kcamera_mode mode;
@@ -153,8 +153,8 @@ kcamera kcamera_create (kcamera_type type, rect_2di vp_rect, vec3 position, vec3
 		data->mode = KCAMERA_MODE_FREE;
 		data->target = vec3_zero();
 		data->target_forward = vec3_forward();
-		data->vertical_offset = 10;
-		data->follow_distance = 10;
+		data->v_offset = 10;
+		data->h_offset = 10;
 
 		// Mark transform as dirty so it gets recalculated on the next pass.
 		data->flags = FLAG_SET(data->flags, KCAMERA_FLAG_TRANSFORM_DIRTY_BIT, true);
@@ -199,8 +199,8 @@ kcamera kcamera_clone (kcamera camera) {
 		new_data->mode = old_data->mode;
 		new_data->target = old_data->target;
 		new_data->target_forward = old_data->target_forward;
-		new_data->follow_distance = old_data->follow_distance;
-		new_data->vertical_offset = old_data->vertical_offset;
+		new_data->h_offset = old_data->h_offset;
+		new_data->v_offset = old_data->v_offset;
 
 		// Mark transform as dirty so it gets recalculated on the next pass.
 		new_data->flags = FLAG_SET(new_data->flags, KCAMERA_FLAG_TRANSFORM_DIRTY_BIT, true);
@@ -289,6 +289,36 @@ void kcamera_set_target (kcamera camera, vec3 target) {
 	if (kcamera_is_valid(camera)) {
 		kcamera_data *data = &state_ptr->cameras[camera];
 		data->target = target;
+		data->flags = FLAG_SET(data->flags, KCAMERA_FLAG_TRANSFORM_DIRTY_BIT, true);
+	}
+}
+
+f32 kcamera_get_horizontal_offset (kcamera camera) {
+	if (kcamera_is_valid(camera)) {
+		return state_ptr->cameras[camera].h_offset;
+	}
+	KWARN("%s: invalid camera passed, returning default value", __FUNCTION__);
+	return 0;
+}
+void kcamera_set_horizontal_offset (kcamera camera, f32 offset) {
+	if (kcamera_is_valid(camera)) {
+		kcamera_data *data = &state_ptr->cameras[camera];
+		data->h_offset = offset;
+		data->flags = FLAG_SET(data->flags, KCAMERA_FLAG_TRANSFORM_DIRTY_BIT, true);
+	}
+}
+
+f32 kcamera_get_vertical_offset (kcamera camera) {
+	if (kcamera_is_valid(camera)) {
+		return state_ptr->cameras[camera].v_offset;
+	}
+	KWARN("%s: invalid camera passed, returning default value", __FUNCTION__);
+	return 0;
+}
+void kcamera_set_vertical_offset (kcamera camera, f32 offset) {
+	if (kcamera_is_valid(camera)) {
+		kcamera_data *data = &state_ptr->cameras[camera];
+		data->v_offset = offset;
 		data->flags = FLAG_SET(data->flags, KCAMERA_FLAG_TRANSFORM_DIRTY_BIT, true);
 	}
 }
@@ -583,15 +613,15 @@ void kcamera_pitch (kcamera camera, f32 amount) {
 }
 
 void calculate_orbit_position (kcamera_data *data) {
-	data->position.x = data->target.x + data->follow_distance * kcos(data->euler_rotation.x) * ksin(data->euler_rotation.y);
-	data->position.y = data->target.y + data->follow_distance * ksin(-data->euler_rotation.x);
-	data->position.z = data->target.z + data->follow_distance * kcos(data->euler_rotation.x) * kcos(data->euler_rotation.y);
+	data->position.x = data->target.x + data->h_offset * kcos(data->euler_rotation.x) * ksin(data->euler_rotation.y);
+	data->position.y = data->target.y + data->h_offset * ksin(-data->euler_rotation.x);
+	data->position.z = data->target.z + data->h_offset * kcos(data->euler_rotation.x) * kcos(data->euler_rotation.y);
 }
 
 void calculate_follow_upwardoffset (kcamera_data *data) {
 	// Update follow camera to follow.
-	vec3 backward_offset = vec3_mul_scalar(data->target_forward, -data->follow_distance);
-	vec3 upward_offset = vec3_create(0.0f, data->vertical_offset, 0.0f);
+	vec3 backward_offset = vec3_mul_scalar(data->target_forward, -data->h_offset);
+	vec3 upward_offset = vec3_create(0.0f, data->v_offset, 0.0f);
 	data->position = vec3_add(vec3_add(data->target, backward_offset), upward_offset);
 
 	// Direction from point to focus object

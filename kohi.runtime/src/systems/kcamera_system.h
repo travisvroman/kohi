@@ -108,6 +108,10 @@ KAPI vec3 kcamera_get_position (kcamera camera);
 KAPI void kcamera_set_position (kcamera camera, vec3 position);
 KAPI vec3 kcamera_get_target (kcamera camera);
 KAPI void kcamera_set_target (kcamera camera, vec3 target);
+KAPI f32 kcamera_get_horizontal_offset (kcamera camera);
+KAPI void kcamera_set_horizontal_offset (kcamera camera, f32 offset);
+KAPI f32 kcamera_get_vertical_offset (kcamera camera);
+KAPI void kcamera_set_vertical_offset (kcamera camera, f32 offset);
 // the forward vector of the target. Defaults to vec3_forward()
 KAPI vec3 kcamera_get_target_forward (kcamera camera);
 KAPI void kcamera_set_target_forward (kcamera camera, vec3 target_forward);
