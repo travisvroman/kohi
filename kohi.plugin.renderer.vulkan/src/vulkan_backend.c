@@ -2245,7 +2245,7 @@ b8 vulkan_renderer_texture_blit_2d (renderer_backend_interface *backend, ktextur
 	{
 		VkImageMemoryBarrier *barrier = &before_barriers[0];
 		barrier->sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
-		barrier->oldLayout = VK_IMAGE_LAYOUT_UNDEFINED; // VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+		barrier->oldLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL; // VK_IMAGE_LAYOUT_UNDEFINED; // VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
 		barrier->newLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
 		barrier->srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
 		barrier->dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
@@ -2287,7 +2287,7 @@ b8 vulkan_renderer_texture_blit_2d (renderer_backend_interface *backend, ktextur
 		barrier->sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
 		barrier->srcAccessMask = VK_ACCESS_MEMORY_READ_BIT;
 		barrier->dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
-		barrier->oldLayout = VK_IMAGE_LAYOUT_UNDEFINED; // Throw out previous data
+		barrier->oldLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL; // VK_IMAGE_LAYOUT_UNDEFINED; // Throw out previous data
 		barrier->newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
 		barrier->image = target_image->handle;
 		barrier->subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
