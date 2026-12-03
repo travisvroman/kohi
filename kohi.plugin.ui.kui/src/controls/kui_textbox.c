@@ -110,7 +110,7 @@ kui_control kui_textbox_control_create (kui_state *state, const char *name, font
 		vec2 cs = state->atlas.textbox.normal.corner_size;
 		vec2i local_corner_px_size = (vec2i){cps.x, cps.y};
 		vec2i local_corner_size = (vec2i){cs.x, cs.y};
-		KASSERT(nine_slice_create(base->name, typed_control->size, atlas_size, atlas_min, atlas_max, local_corner_px_size, local_corner_size, &typed_control->nslice));
+		KASSERT(nine_slice_create(typed_control->size, atlas_size, atlas_min, atlas_max, local_corner_px_size, local_corner_size, &typed_control->nslice));
 
 		corner_size = local_corner_size;
 	}
@@ -124,7 +124,7 @@ kui_control kui_textbox_control_create (kui_state *state, const char *name, font
 		vec2 cs = state->atlas.textbox.focused.corner_size;
 		vec2i local_corner_px_size = (vec2i){cps.x, cps.y};
 		vec2i local_corner_size = (vec2i){cs.x, cs.y};
-		KASSERT(nine_slice_create(base->name, typed_control->size, atlas_size, atlas_min, atlas_max, local_corner_px_size, local_corner_size, &typed_control->focused_nslice));
+		KASSERT(nine_slice_create(typed_control->size, atlas_size, atlas_min, atlas_max, local_corner_px_size, local_corner_size, &typed_control->focused_nslice));
 	}
 
 	base->bounds.x = 0.0f;
@@ -624,6 +624,7 @@ static void kui_textbox_update_cursor_position (kui_state *state, kui_base_contr
 }
 
 static b8 kui_textbox_on_key (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)sender;
 	kui_textbox_event_listener *listener = listener_inst;
 	kui_state *state = listener->state;
 
@@ -951,6 +952,8 @@ static b8 kui_textbox_on_key (u16 code, void *sender, void *listener_inst, event
 }
 
 static b8 kui_textbox_on_paste (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)code;
+	(void)sender;
 
 	kclipboard_context *clip = context.data.custom_data.data;
 

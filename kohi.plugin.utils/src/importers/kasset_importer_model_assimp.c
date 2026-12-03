@@ -54,8 +54,8 @@ b8 kasset_model_assimp_import (const char *source_path, const char *target_path,
 	kasset_model new_asset = {0};
 
 	u32 flags = aiGetCompileFlags();
-    b8 isDouble = (flags & 0x10) != 0; // ASSIMP_CFLAGS_DOUBLE_SUPPORT
-    KINFO("Assimp Double Precision: %s (flags: 0x%X)\n", isDouble ? "ON" : "OFF", flags);
+	b8 isDouble = (flags & 0x10) != 0; // ASSIMP_CFLAGS_DOUBLE_SUPPORT
+	KINFO("Assimp Double Precision: %s (flags: 0x%X)\n", isDouble ? "ON" : "OFF", flags);
 
 	const struct aiScene *scene = assimp_open_file(source_path);
 
@@ -108,6 +108,7 @@ static void skinned_vertex_3d_defaults (skinned_vertex_3d *vert) {
 }
 
 static void get_material_texture_data_by_type (kname package_name, const struct aiMaterial *material, enum aiTextureType texture_type, kasset_material *new_material, kmaterial_texture_input_config *input) {
+	(void)new_material;
 	if (aiGetMaterialTextureCount(material, texture_type)) {
 		const u32 index = 0; // NOTE: Only get the first one.
 		struct aiString path;
@@ -397,6 +398,7 @@ static void add_bone_weight (vertex_weight_accumulator *a, i32 bone_id, f32 weig
 }
 
 static b8 anim_asset_from_assimp (const struct aiScene *scene, kname package_name, kasset_model *out_asset) {
+	(void)package_name;
 	KASSERT(scene);
 
 	kzero_memory(out_asset, sizeof(kasset_model));

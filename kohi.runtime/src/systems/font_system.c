@@ -40,7 +40,6 @@
 // The maximum number of system fonts that can be configured.
 #define SYSTEM_FONT_COUNT_MAX U8_MAX
 
-#define SYSTEM_FONT_DEFAULT_SIZE 20
 #define SYSTEM_FONT_SIZE_MIN 1U
 #define SYSTEM_FONT_SIZE_MAX U16_MAX
 
@@ -232,16 +231,6 @@ b8 font_system_deserialize_config (const char *config_str, font_system_config *o
 						KERROR("package_name is required. System font config will be skipped.");
 						continue;
 					}
-
-					// Default size is not required.
-					target->default_size = SYSTEM_FONT_DEFAULT_SIZE;
-					i64 default_size = 0;
-					if (kson_object_property_value_get_int(&src, "default_size", &default_size)) {
-						if (default_size < SYSTEM_FONT_SIZE_MIN || default_size > SYSTEM_FONT_SIZE_MAX) {
-							KWARN("System font default size is outside acceptable range of %u-%u and will be clamped.", SYSTEM_FONT_SIZE_MIN, SYSTEM_FONT_SIZE_MAX);
-						}
-						target->default_size = (u16)KCLAMP(default_size, SYSTEM_FONT_SIZE_MIN, SYSTEM_FONT_SIZE_MAX);
-					}
 				}
 			}
 		}
@@ -301,7 +290,7 @@ b8 font_system_initialize (u64 *memory_requirement, void *memory, font_system_co
 	{
 		for (u32 i = 0; i < state->config.system_font_count; ++i) {
 			font_system_system_font_config *c = &state->config.system_fonts[i];
-			if (!font_system_system_font_load(state, c->resource_name, c->package_name, c->default_size)) {
+			if (!font_system_system_font_load(state, c->resource_name, c->package_name)) {
 				KERROR("Failed to load configured system font (resource_name='%s', package_name='%s'. See logs for details.)", kname_string_get(c->resource_name), kname_string_get(c->package_name));
 			}
 		}
@@ -508,7 +497,7 @@ b8 font_system_system_font_acquire (font_system_state *state, kname font_name, u
 	return false;
 }
 
-b8 font_system_system_font_load (font_system_state *state, kname asset_name, kname package_name, u16 default_size) {
+b8 font_system_system_font_load (font_system_state *state, kname asset_name, kname package_name) {
 
 	// Request the asset synchronously.
 	kasset_system_font *font_asset = asset_system_request_system_font_from_package_sync(engine_systems_get()->asset_state, kname_string_get(package_name), kname_string_get(asset_name));

@@ -721,6 +721,7 @@ void openal_backend_shutdown (kaudio_backend_interface *backend) {
 }
 
 b8 openal_backend_update (kaudio_backend_interface *backend, struct frame_data *p_frame_data) {
+	(void)p_frame_data;
 	if (!backend) {
 		return false;
 	}

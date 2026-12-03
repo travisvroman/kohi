@@ -32,7 +32,9 @@ b8 debug_sphere3d_create (f32 radius, vec4 colour, ktransform parent_ktransform,
 }
 
 void debug_sphere3d_destroy (debug_sphere3d *sphere) {
-	// TODO: zero out, etc.
+	if (sphere) {
+		// TODO: zero out, etc.
+	}
 }
 
 void debug_sphere3d_parent_set (debug_sphere3d *sphere, ktransform parent_ktransform) {
@@ -56,6 +58,7 @@ void debug_sphere3d_colour_set (debug_sphere3d *sphere, vec4 colour) {
 }
 
 void debug_sphere3d_render_frame_prepare (debug_sphere3d *sphere, const struct frame_data *p_frame_data) {
+	(void)p_frame_data;
 	if (!sphere || !sphere->is_dirty) {
 		return;
 	}
@@ -106,6 +109,9 @@ b8 debug_sphere3d_unload (debug_sphere3d *sphere) {
 }
 
 b8 debug_sphere3d_update (debug_sphere3d *sphere) {
+	if (sphere) {
+		//
+	}
 	return true;
 }
 

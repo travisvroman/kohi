@@ -3,7 +3,6 @@
  * @copyright Kohi Game Engine is Copyright (c) Travis Vroman 2021-2026
  */
 
-
 #include "../expect.h"
 #include "../test_manager.h"
 
@@ -21,6 +20,8 @@ static void *fn_alloc (u64 size) {
 
 static void fn_free (void *block, u64 size) {
 	// NOTE: intentional No-op here.
+	(void)block;
+	(void)size;
 }
 
 static void fn_free_all (void) {

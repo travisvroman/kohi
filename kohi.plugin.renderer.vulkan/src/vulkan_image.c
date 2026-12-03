@@ -323,7 +323,10 @@ void vulkan_image_transition_layout (
 	VkFormat format,
 	VkImageLayout old_layout,
 	VkImageLayout new_layout) {
-	//
+
+	(void)image;
+	(void)format;
+
 	krhi_vulkan *rhi = &context->rhi;
 	VkPipelineStageFlags source_stage;
 	VkPipelineStageFlags dest_stage;

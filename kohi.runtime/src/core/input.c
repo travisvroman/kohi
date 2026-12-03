@@ -46,6 +46,7 @@ static input_state *state_ptr;
 static b8 check_modifiers (keymap_modifier modifiers, b8 explicit);
 
 b8 input_system_initialize (u64 *memory_requirement, void *state, void *config, struct application *app) {
+	(void)config;
 	*memory_requirement = sizeof(input_state);
 	if (state == 0) {
 		return true;
@@ -71,11 +72,14 @@ b8 input_system_initialize (u64 *memory_requirement, void *state, void *config, 
 }
 
 void input_system_shutdown (void *state) {
+	if (state) {
+	}
 	// TODO: Add shutdown routines when needed.
 	state_ptr = 0;
 }
 
 void input_update (const struct frame_data *p_frame_data) {
+	(void)p_frame_data;
 	if (!state_ptr) {
 		return;
 	}

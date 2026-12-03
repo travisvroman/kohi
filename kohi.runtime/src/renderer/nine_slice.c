@@ -256,6 +256,7 @@ b8 nine_slice_update (nine_slice *nslice, vertex_2d *vertices) {
 }
 
 void nine_slice_render_frame_prepare (nine_slice *nslice, const struct frame_data *p_frame_data) {
+	(void)p_frame_data;
 	if (!nslice) {
 		return;
 	}
@@ -273,7 +274,7 @@ void nine_slice_render_frame_prepare (nine_slice *nslice, const struct frame_dat
 	}
 }
 
-b8 nine_slice_create (const char *name, vec2i size, vec2i atlas_px_size, vec2i atlas_px_min, vec2i atlas_px_max, vec2i corner_px_size, vec2i corner_size, nine_slice *out_nine_slice) {
+b8 nine_slice_create (vec2i size, vec2i atlas_px_size, vec2i atlas_px_min, vec2i atlas_px_max, vec2i corner_px_size, vec2i corner_size, nine_slice *out_nine_slice) {
 	if (!out_nine_slice) {
 		return false;
 	}

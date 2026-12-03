@@ -57,9 +57,8 @@ typedef struct kmaterial_system_state {
 
 static b8 create_default_standard_material (kmaterial_system_state *state);
 static b8 create_default_water_material (kmaterial_system_state *state);
-static b8 create_default_blended_material (kmaterial_system_state *state);
 static void on_material_system_dump (console_command_context context);
-static kmaterial material_handle_create (kmaterial_system_state *state, kname name);
+static kmaterial material_handle_create (kmaterial_system_state *state);
 static u16 kmaterial_instance_handle_create (kmaterial_system_state *state, kmaterial material_handle);
 static b8 material_create (kmaterial_system_state *state, kmaterial material_handle, const kasset_material *asset);
 static void material_destroy (kmaterial_system_state *state, kmaterial_data *material, u32 material_index);
@@ -116,12 +115,6 @@ b8 kmaterial_system_setup_defaults (struct kmaterial_system_state *state) {
 
 	if (!create_default_water_material(state)) {
 		KFATAL("Failed to create default water material. Application cannot continue.");
-		return false;
-	}
-
-	// TODO: blended materials.
-	if (!create_default_blended_material(state)) {
-		KFATAL("Failed to create default blended material. Application cannot continue.");
 		return false;
 	}
 
@@ -369,7 +362,7 @@ b8 kmaterial_system_acquire (kmaterial_system_state *state, kname name, kmateria
 	/* KTRACE("Material system - '%s' not yet loaded. Requesting...", kname_string_get(name)); */
 
 	// Setup a new handle for the material.
-	kmaterial new_handle = material_handle_create(state, name);
+	kmaterial new_handle = material_handle_create(state);
 	out_instance->base_material = new_handle;
 
 	kmaterial_data *material = &state->materials[new_handle];
@@ -563,7 +556,7 @@ static b8 create_default_standard_material (kmaterial_system_state *state) {
 	asset.custom_shader_name = 0;
 
 	// Setup a new handle for the material.
-	kmaterial new_material = material_handle_create(state, material_name);
+	kmaterial new_material = material_handle_create(state);
 
 	// NOTE: creation of default materials does not immediately need an instance.
 	material_asset_loaded(state, &asset, new_material, false);
@@ -608,7 +601,7 @@ static b8 create_default_water_material (kmaterial_system_state *state) {
 	asset.normal_enabled = true;
 
 	// Setup a new handle for the material.
-	kmaterial new_material = material_handle_create(state, material_name);
+	kmaterial new_material = material_handle_create(state);
 
 	// NOTE: creation of default materials does not immediately need an instance.
 	material_asset_loaded(state, &asset, new_material, false);
@@ -620,37 +613,12 @@ static b8 create_default_water_material (kmaterial_system_state *state) {
 	return true;
 }
 
-static b8 create_default_blended_material (kmaterial_system_state *state) {
-
-	// FIXME: figure out how the layers should look for this material type.
-	//
-	// TODO: Need to add "channel" property to each map separate from the name of
-	// the map to indicate its usage.
-	//
-	// TODO: Layered materials will work somewhat differently than standard (see below
-	// for example). Each "channel" will be represented by a arrayed texture whose number
-	// of elements is equal to the number of layers in the material. This keeps the sampler
-	// count low and also allows the loading of many textures for the terrain at once. The
-	// mesh using this material should indicate the layer to be used at the vertex level (as
-	// sampling this from an image limits to 4 layers (RGBA)).
-	//
-	// TODO: The size of all layers is determined by the channel_size_x/y in the material config,
-	// OR by not specifying it and using the default of 1024. Texture data will be loaded into the
-	// array by copying when the dimensions of the source texture match the channel_size_x/y, or by
-	// blitting the texture onto the layer when it does not match. This gets around the requirement
-	// of having all textures be the same size in an arrayed texture.
-	//
-	// TODO: This process will also be utilized by the metallic_roughness_ao_map (formerly "combined"),
-	// but instead targeting a single channel of the target texture as opposed to a layer of it.
-
-	return true;
-}
-
 static void on_material_system_dump (console_command_context context) {
+	(void)context;
 	kmaterial_system_dump(engine_systems_get()->material_system);
 }
 
-static kmaterial material_handle_create (kmaterial_system_state *state, kname name) {
+static kmaterial material_handle_create (kmaterial_system_state *state) {
 	u32 resource_index = INVALID_ID;
 
 	// Attempt to find a free "slot", or create a new entry if there isn't one.
@@ -1012,6 +980,7 @@ static b8 kmaterial_instance_create (kmaterial_system_state *state, kmaterial ba
 }
 
 static void kmaterial_instance_destroy (kmaterial_system_state *state, kmaterial_data *base_material, kmaterial_instance_data *inst) {
+	(void)state;
 	if (base_material && inst && inst->material != KMATERIAL_INVALID) {
 
 		kzero_memory(inst, sizeof(kmaterial_instance_data));
@@ -1073,6 +1042,7 @@ static kmaterial_instance_data *get_kmaterial_instance_data (kmaterial_system_st
 }
 
 static b8 material_on_event (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)sender;
 	if (code == EVENT_CODE_WINDOW_RESIZED) {
 		// Resize textures to match new frame buffer.
 		// TODO: Scale texture to be smaller based on some global setting.

@@ -56,6 +56,7 @@ static void ensure_allocated (ktimeline_system_state *state, u32 entry_count) {
 }
 
 b8 ktimeline_system_initialize (u64 *memory_requirement, void *memory, void *config) {
+	(void)config;
 	if (!memory_requirement) {
 		KERROR("timeline_system_initialize requires a valid pointer to memory_requirement.");
 		return false;

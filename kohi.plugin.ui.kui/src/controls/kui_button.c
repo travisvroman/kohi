@@ -79,7 +79,7 @@ void button_create_internal (kui_state *state, kui_button_control *typed_data, k
 	vec2i atlas_max = (vec2i){max.x, max.y};
 	vec2i corner_px_size = (vec2i){atlas_config->normal.corner_px_size.x, atlas_config->normal.corner_px_size.y};
 	vec2i corner_size = (vec2i){atlas_config->normal.corner_size.x, atlas_config->normal.corner_size.y};
-	KASSERT(nine_slice_create(base->name, (vec2i){base->bounds.width, base->bounds.height}, atlas_size, atlas_min, atlas_max, corner_px_size, corner_size, &typed_data->nslice));
+	KASSERT(nine_slice_create((vec2i){base->bounds.width, base->bounds.height}, atlas_size, atlas_min, atlas_max, corner_px_size, corner_size, &typed_data->nslice));
 
 	kshader kui_shader = kshader_system_get(kname_create(KUI_SHADER_NAME), kname_create(PACKAGE_NAME_KUI));
 	// Acquire binding set resources for this control.

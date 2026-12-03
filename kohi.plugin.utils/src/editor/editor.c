@@ -1223,6 +1223,7 @@ void editor_update (struct editor_state *state, frame_data *p_frame_data) {
 }
 
 void editor_frame_prepare (struct editor_state *state, frame_data *p_frame_data, kcamera current_camera, b8 draw_gizmo, keditor_gizmo_pass_render_data *gizmo_pass_render_data) {
+	(void)current_camera;
 	// Setup data required for the editor gizmo pass
 
 	editor_gizmo_render_frame_prepare(&state->gizmo, p_frame_data);
@@ -1273,6 +1274,7 @@ static void set_render_state_defaults (rect_2di vp_rect) {
 }
 
 b8 editor_render (struct editor_state *state, frame_data *p_frame_data, kcamera current_camera, ktexture colour_buffer_target, b8 draw_gizmo, keditor_gizmo_pass_render_data *render_data) {
+	(void)draw_gizmo;
 
 	rect_2di vp_rect = {0};
 	if (!texture_dimensions_get(colour_buffer_target, (u32 *)&vp_rect.width, (u32 *)&vp_rect.height)) {
@@ -1883,16 +1885,18 @@ static void editor_register_commands (struct editor_state *state) {
 }
 
 static void editor_unregister_commands (struct editor_state *state) {
-	console_command_unregister("editor_save_scene");
-	console_command_unregister("editor_select_parent");
-	console_command_unregister("editor_dump_hierarchy");
-	console_command_unregister("editor_set_selected_position");
-	console_command_unregister("editor_set_selected_rotation");
-	console_command_unregister("editor_set_selected_scale");
-	console_command_unregister("editor_add_model");
+	if (state) {
+		console_command_unregister("editor_save_scene");
+		console_command_unregister("editor_select_parent");
+		console_command_unregister("editor_dump_hierarchy");
+		console_command_unregister("editor_set_selected_position");
+		console_command_unregister("editor_set_selected_rotation");
+		console_command_unregister("editor_set_selected_scale");
+		console_command_unregister("editor_add_model");
 
-	// HACK: testing ofd... remove this
-	console_command_unregister("ofd");
+		// HACK: testing ofd... remove this
+		console_command_unregister("ofd");
+	}
 }
 
 void editor_on_lib_load (struct editor_state *state) {
@@ -1913,14 +1917,19 @@ KAPI void editor_register_user_mode_ui_control (struct editor_state *state, u16 
 }
 
 static b8 save_button_clicked (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
-	KTRACE("Save button clicked.");
+	(void)self;
+	(void)event;
+	if (state) {
+		KTRACE("Save button clicked.");
 
-	console_command_execute("editor_save_scene");
+		console_command_execute("editor_save_scene");
+	}
 
 	// Don't allow the event to popagate.
 	return false;
 }
 static b8 mode_scene_button_clicked (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 	KTRACE("Scene mode button clicked.");
 	kui_base_control *base = kui_system_get_base(state, self);
 	editor_set_mode(base->user_data, EDITOR_MODE_SCENE);
@@ -1928,6 +1937,7 @@ static b8 mode_scene_button_clicked (struct kui_state *state, kui_control self, 
 	return false;
 }
 static b8 mode_entity_button_clicked (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 	KTRACE("Entity mode button clicked.");
 	kui_base_control *base = kui_system_get_base(state, self);
 	editor_set_mode(base->user_data, EDITOR_MODE_ENTITY);
@@ -1935,6 +1945,7 @@ static b8 mode_entity_button_clicked (struct kui_state *state, kui_control self,
 	return false;
 }
 static b8 mode_tree_button_clicked (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 	KTRACE("Tree mode button clicked.");
 	kui_base_control *base = kui_system_get_base(state, self);
 	editor_state *edit_state = base->user_data;
@@ -1949,6 +1960,7 @@ static b8 mode_tree_button_clicked (struct kui_state *state, kui_control self, s
 }
 
 static b8 mode_hf_terrain_button_clicked (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 	KTRACE("HF Terrain mode button clicked.");
 	kui_base_control *base = kui_system_get_base(state, self);
 	editor_state *edit_state = base->user_data;
@@ -1961,6 +1973,7 @@ static b8 mode_hf_terrain_button_clicked (struct kui_state *state, kui_control s
 }
 
 static b8 texture_browser_button_clicked (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 	KTRACE("Texture browser button clicked.");
 	kui_base_control *base = kui_system_get_base(state, self);
 	editor_state *edit_state = base->user_data;
@@ -2013,6 +2026,7 @@ static void scene_visibility_checkbox_check_changed (struct kui_state *state, ku
 }
 
 static b8 editor_on_mouse_move (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)sender;
 	editor_state *state = (editor_state *)listener_inst;
 
 	if (!state->is_running) {
@@ -2091,6 +2105,8 @@ static b8 editor_on_mouse_move (u16 code, void *sender, void *listener_inst, eve
 }
 
 static void hf_terrain_paint (editor_state *state, vec3 pos, vec3 normal, const hf_block *block, const hf_chunk *chunk) {
+	(void)chunk;
+	(void)normal;
 	f32 local_x = pos.x - block->aabb.min.x;
 	f32 local_z = pos.z - block->aabb.min.z;
 	f32 u = local_x / HF_BLOCK_SIZE_WORLD;
@@ -2402,6 +2418,10 @@ static void hf_terrain_do_elevation (
 	hf_vertex_3d *closest_vertex,
 	f32 mod) {
 
+	(void)pos;
+	(void)normal;
+	(void)closest_vertex;
+
 	hf_terrain *terrain = kscene_hf_terrain_get(state->edit_scene);
 
 	/* KINFO("%s - pos=%V3.3", __FUNCTION__, &pos); */
@@ -2517,6 +2537,7 @@ static void hf_terrain_do_elevation (
 }
 
 static b8 editor_on_drag (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)sender;
 	editor_state *state = (editor_state *)listener_inst;
 
 	if (!state->is_running) {
@@ -2653,6 +2674,7 @@ i32 raycast_hit_kquicksort_compare_desc (void *a, void *b) {
 /* KAPI void kquick_sort(u64 type_size, void* data, i32 low_index, i32 high_index, PFN_kquicksort_compare compare_pfn); */
 
 static b8 editor_on_button (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)sender;
 	if (code == EVENT_CODE_BUTTON_PRESSED) {
 
 		u16 button = context.data.u16[4];
@@ -3292,6 +3314,7 @@ static void tree_refresh (editor_state *state) {
 }
 
 static b8 tree_item_clicked (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 	hierarchy_node_context *context = (hierarchy_node_context *)kui_control_get_user_data(state, self);
 
 	editor_clear_selected_entities(context->editor);
@@ -3301,6 +3324,7 @@ static b8 tree_item_clicked (struct kui_state *state, kui_control self, struct k
 }
 
 static b8 tree_item_expanded (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 	hierarchy_node_context *context = (hierarchy_node_context *)kui_control_get_user_data(state, self);
 
 	context->hierarchy_node->expanded = true;
@@ -3311,6 +3335,7 @@ static b8 tree_item_expanded (struct kui_state *state, kui_control self, struct 
 }
 
 static b8 tree_item_collapsed (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 	hierarchy_node_context *context = (hierarchy_node_context *)kui_control_get_user_data(state, self);
 
 	context->hierarchy_node->expanded = false;
@@ -3366,6 +3391,7 @@ static void hft_elevation_amount_textbox_on_key (kui_state *state, kui_control s
 }
 
 static void hf_terrain_checkbox_check_changed (struct kui_state *state, kui_control self, struct kui_checkbox_event event) {
+	(void)event;
 	kui_base_control *base = kui_system_get_base(state, self);
 	editor_state *edit_state = base->user_data;
 
@@ -3419,6 +3445,7 @@ static void hf_terrain_checkbox_check_changed (struct kui_state *state, kui_cont
 }
 
 static void hf_terrain_erase_checkbox_check_changed (struct kui_state *state, kui_control self, struct kui_checkbox_event event) {
+	(void)event;
 	editor_state *editor = kui_control_get_user_data(state, self);
 
 	const char *entry_control_text = kui_textbox_text_get(state, editor->hft_paint_brush_strength_textbox);
@@ -3468,6 +3495,7 @@ static void hft_chunk_material_textbox_on_key (kui_state *state, kui_control sel
 }
 
 static b8 hft_save_button_clicked (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 	editor_state *editor = kui_control_get_user_data(state, self);
 
 	b8 result = kscene_hf_terrain_save(editor->edit_scene);
@@ -3505,6 +3533,7 @@ static void hft_tex_browser_cancelled_callback (void *context) {
 }
 
 static b8 hft_material_imagebox_clicked (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 	hf_terrain_material_imagebox_context *ctrl_context = kui_control_get_user_data(state, self);
 	editor_state *editor = ctrl_context->editor;
 	// Open the texture browser in select mode, passing along a callback with enough context data to

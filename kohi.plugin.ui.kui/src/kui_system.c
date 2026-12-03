@@ -648,6 +648,8 @@ void kui_control_destroy_all_children (kui_state *state, kui_control control) {
 }
 
 b8 kui_base_control_update (kui_state *state, kui_control self, struct frame_data *p_frame_data) {
+	(void)state;
+	(void)p_frame_data;
 	if (self.val == INVALID_KUI_CONTROL.val) {
 		return false;
 	}
@@ -655,6 +657,9 @@ b8 kui_base_control_update (kui_state *state, kui_control self, struct frame_dat
 	return true;
 }
 b8 kui_base_control_render (kui_state *state, kui_control self, struct frame_data *p_frame_data, kui_render_data *render_data) {
+	(void)state;
+	(void)p_frame_data;
+	(void)render_data;
 	if (self.val == INVALID_KUI_CONTROL.val) {
 		return false;
 	}
@@ -943,6 +948,8 @@ static b8 control_event_intersects (kui_state *typed_state, kui_control control,
 }
 
 static b8 kui_system_mouse_down (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)code;
+	(void)sender;
 	kui_state *typed_state = (kui_state *)listener_inst;
 	b8 block_propagation = false;
 	kui_mouse_event evt = {
@@ -999,6 +1006,8 @@ static b8 kui_system_mouse_down (u16 code, void *sender, void *listener_inst, ev
 }
 
 static b8 kui_system_mouse_up (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)code;
+	(void)sender;
 	kui_state *typed_state = (kui_state *)listener_inst;
 	b8 block_propagation = false;
 	kui_mouse_event evt = {
@@ -1055,6 +1064,8 @@ static b8 kui_system_mouse_up (u16 code, void *sender, void *listener_inst, even
 }
 
 static b8 kui_system_click (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)code;
+	(void)sender;
 	kui_state *typed_state = (kui_state *)listener_inst;
 	b8 block_propagation = false;
 	kui_mouse_event evt = {
@@ -1111,6 +1122,8 @@ static b8 kui_system_click (u16 code, void *sender, void *listener_inst, event_c
 }
 
 static b8 kui_system_mouse_move (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)code;
+	(void)sender;
 	kui_state *typed_state = (kui_state *)listener_inst;
 	b8 block_propagation = false;
 	kui_mouse_event evt = {
@@ -1196,6 +1209,8 @@ static b8 kui_system_mouse_move (u16 code, void *sender, void *listener_inst, ev
 }
 
 static b8 kui_system_mouse_wheel (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)code;
+	(void)sender;
 	kui_state *typed_state = (kui_state *)listener_inst;
 	b8 block_propagation = false;
 	kui_mouse_event evt = {
@@ -1238,6 +1253,7 @@ static b8 kui_system_mouse_wheel (u16 code, void *sender, void *listener_inst, e
 }
 
 static b8 kui_system_drag (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)sender;
 	kui_state *typed_state = (kui_state *)listener_inst;
 	b8 block_propagation = false;
 	kui_mouse_event evt = {

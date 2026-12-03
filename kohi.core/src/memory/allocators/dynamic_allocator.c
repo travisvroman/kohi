@@ -205,10 +205,12 @@ void *dynamic_allocator_allocate_aligned (dynamic_allocator *allocator, u64 size
 }
 
 b8 dynamic_allocator_free (dynamic_allocator *allocator, const void *block, u64 size, u8 tag) {
+	(void)size;
 	return dynamic_allocator_free_aligned(allocator, block, tag);
 }
 
 b8 dynamic_allocator_free_aligned (dynamic_allocator *allocator, const void *block, u8 tag) {
+	(void)tag;
 	if (!allocator || !block) {
 		KERROR("dynamic_allocator_free_aligned requires both a valid allocator (0x%p) and a block (0x%p) to be freed.", allocator, block);
 		return false;

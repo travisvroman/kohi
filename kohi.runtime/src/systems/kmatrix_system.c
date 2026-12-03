@@ -71,6 +71,7 @@ void kmatrix_system_shutdown (struct kmatrix_system_state *state) {
 }
 
 void kmatrix_system_update (struct kmatrix_system_state *state, struct frame_data *p_frame_data) {
+	(void)p_frame_data;
 
 	// Update the data in the SSBO.
 	void *mapped_memory = renderer_renderbuffer_get_mapped_memory(engine_systems_get()->renderer_system, state->matrix_ssbo);

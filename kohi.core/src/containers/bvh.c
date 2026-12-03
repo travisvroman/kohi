@@ -12,13 +12,15 @@
 #include "math/math_types.h"
 #include "memory/kmemory.h"
 
-#include <stdio.h> // FIXME: for snprintf, replace that and remove this.
-
 // The amount of padding around a tight AABB.
 #define BVH_PADDING 0.1f
 
 // Uncomment the below line if wanting to trace BVH selection, etc.
-#define BVH_TRACE 0
+#define BVH_TRACE 1
+
+#if BVH_TRACE
+#	include <strings/kstring.h>
+#endif
 
 static u32 bvh_alloc_node (bvh *t);
 static void bvh_free_node (bvh *t, u32 id);
@@ -386,6 +388,7 @@ void bvh_debug_trace_to_leaf (const bvh *t, bvh_userdata target_user, const ray 
 	}
 }
 
+#if BVH_TRACE
 static void bvh_debug_print_node (const bvh *t, u32 id, u32 depth) {
 	const bvh_node *n = &t->nodes[id];
 
@@ -400,7 +403,7 @@ static void bvh_debug_print_node (const bvh *t, u32 id, u32 depth) {
 
 	b8 is_leaf = (n->left == BVH_INVALID_NODE && n->right == BVH_INVALID_NODE);
 
-	offset += snprintf(
+	offset += ksnprintf(
 		line + offset,
 		sizeof(line) - offset,
 		"[%u] %s h=%d parent=%u "
@@ -412,18 +415,18 @@ static void bvh_debug_print_node (const bvh *t, u32 id, u32 depth) {
 		n->aabb.min.x, n->aabb.min.y, n->aabb.min.z,
 		n->aabb.max.x, n->aabb.max.y, n->aabb.max.z);
 
-#if KOHI_DEBUG
+#	if KOHI_DEBUG
 	// Inline invariant warnings (still one log call)
 	if (is_leaf && (n->left != BVH_INVALID_NODE || n->right != BVH_INVALID_NODE)) {
-		offset += snprintf(line + offset, sizeof(line) - offset, " ⚠leaf_has_children");
+		offset += ksnprintf(line + offset, sizeof(line) - offset, " ⚠leaf_has_children");
 	}
 	if (!is_leaf && (n->left == BVH_INVALID_NODE || n->right == BVH_INVALID_NODE)) {
-		offset += snprintf(line + offset, sizeof(line) - offset, " ⚠missing_child");
+		offset += ksnprintf(line + offset, sizeof(line) - offset, " ⚠missing_child");
 	}
 	if (n->left == id || n->right == id) {
-		offset += snprintf(line + offset, sizeof(line) - offset, " ⚠self_ref");
+		offset += ksnprintf(line + offset, sizeof(line) - offset, " ⚠self_ref");
 	}
-#endif
+#	endif
 
 	KINFO("%s", line);
 
@@ -432,6 +435,7 @@ static void bvh_debug_print_node (const bvh *t, u32 id, u32 depth) {
 		bvh_debug_print_node(t, n->right, depth + 1);
 	}
 }
+
 static void bvh_debug_print_unreachable (const bvh *t) {
 	b8 *visited = KALLOC_TYPE_CARRAY(b8, t->capacity);
 
@@ -462,7 +466,7 @@ static void bvh_debug_print_unreachable (const bvh *t) {
 }
 
 void bvh_debug_print (const bvh *t) {
-#if BVH_TRACE
+#	if BVH_TRACE
 	if (!t || t->root == BVH_INVALID_NODE) {
 		KINFO("BVH: <empty>");
 		return;
@@ -473,8 +477,11 @@ void bvh_debug_print (const bvh *t) {
 
 	KDEBUG("=== UNREACHABLE NODES ===");
 	bvh_debug_print_unreachable(t);
-#endif
+#	else
+	(void)t;
+#	endif
 }
+#endif
 
 static u32 bvh_alloc_node (bvh *t) {
 	if (t->free_list == BVH_INVALID_NODE) {

@@ -58,5 +58,6 @@ void detect_arm_featurees (kcpu_feature_flags *flags) {
 }
 #else
 void detect_arm_features (kcpu_feature_flag_bits *flags) {
+	(void)flags;
 }
 #endif

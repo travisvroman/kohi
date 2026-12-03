@@ -62,6 +62,8 @@ b8 debug_console_consumer_write (void *inst, log_level level, const char *messag
 }
 
 static b8 debug_console_on_resize (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)code;
+	(void)sender;
 	u16 width = context.data.u16[0];
 	/* u16 height = context.data.u16[1]; */
 

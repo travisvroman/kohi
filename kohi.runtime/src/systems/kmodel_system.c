@@ -83,6 +83,7 @@ void kmodel_system_shutdown (kmodel_system_state *state) {
 }
 
 void kmodel_system_update (kmodel_system_state *state, f32 delta_time, frame_data *p_frame_data) {
+	(void)p_frame_data;
 	// Iterate all mesh instances and update thier final_bone_matrices.
 	for (u32 b = 0; b < state->max_mesh_count; ++b) {
 		u32 instance_count = state->models[b].instance_count;
@@ -94,6 +95,7 @@ void kmodel_system_update (kmodel_system_state *state, f32 delta_time, frame_dat
 }
 
 void kmodel_system_frame_prepare (kmodel_system_state *state, frame_data *p_frame_data) {
+	(void)p_frame_data;
 	// Upload all of the mesh instance final_bone_matrices to the SSBO.
 	void *memory = renderer_renderbuffer_get_mapped_memory(engine_systems_get()->renderer_system, state->global_animation_ssbo);
 
@@ -807,16 +809,6 @@ static kmodel_channel *kanimation_find_channel (kmodel_animation *animation, kna
 	return 0;
 }
 
-static u32 base_find_node_index (kmodel_base *base, kname name) {
-	for (u32 i = 0; i < base->node_count; ++i) {
-		if (base->nodes[i].name == name) {
-			return i;
-		}
-	}
-
-	return INVALID_ID;
-}
-
 static u32 base_find_bone_index (kmodel_base *base, kname name) {
 	for (u32 i = 0; i < base->bone_count; ++i) {
 		if (base->bones[i].name == name) {
@@ -928,17 +920,6 @@ static void process_animator (
 	}
 }
 
-static void animator_create (kmodel_base *asset, kmodel_animator *out_animator) {
-	out_animator->base = asset->id;
-	out_animator->current_animation = (asset->animation_count > 0) ? 0 : INVALID_ID_U16;
-	out_animator->current_animation_name = (asset->animation_count > 0) ? asset->animations[0].name : INVALID_KNAME;
-	out_animator->time_in_ticks = 0.0f;
-	out_animator->max_bones = asset->bone_count;
-	for (u32 i = 0; i < KANIMATION_MAX_BONES; ++i) {
-		out_animator->shader_data->final_bone_matrices[i] = mat4_identity();
-	}
-}
-
 static void animator_set_animation (kmodel_system_state *state, kmodel_animator *animator, kname name) {
 	if (animator->current_animation_name != name) {
 		kmodel_base *base = &state->models[animator->base];
@@ -1000,18 +981,6 @@ static void animator_update (kmodel_system_state *state, kmodel_animator *animat
 		if (base->nodes[i].parent_index == INVALID_ID_U16) {
 			process_animator(state, animator, current, i, asset->global_inverse_transform);
 		}
-	}
-}
-
-static void animator_get_bone_transforms (kmodel_system_state *state, kmodel_animator *animator, u32 count, mat4 *out_transforms) {
-	kmodel_base *base = &state->models[animator->base];
-	u32 n = base->bone_count;
-	if (count < n) {
-		n = count;
-	}
-
-	for (u32 i = 0; i < n; ++i) {
-		out_transforms[i] = animator->shader_data->final_bone_matrices[i];
 	}
 }
 

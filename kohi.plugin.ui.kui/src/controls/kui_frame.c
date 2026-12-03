@@ -61,7 +61,7 @@ kui_control kui_frame_control_create (kui_state *state, const char *name) {
 		vec2 cs = state->atlas.frame.corner_size;
 		vec2i local_corner_px_size = (vec2i){cps.x, cps.y};
 		vec2i local_corner_size = (vec2i){cs.x, cs.y};
-		KASSERT(nine_slice_create(base->name, typed_control->size, atlas_size, atlas_min, atlas_max, local_corner_px_size, local_corner_size, &typed_control->nslice));
+		KASSERT(nine_slice_create(typed_control->size, atlas_size, atlas_min, atlas_max, local_corner_px_size, local_corner_size, &typed_control->nslice));
 	}
 
 	base->bounds.x = 0.0f;

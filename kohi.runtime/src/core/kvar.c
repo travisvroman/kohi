@@ -31,6 +31,7 @@ static kvar_state *state_ptr;
 static void kvar_console_commands_register (kvar_state *state);
 
 b8 kvar_system_initialize (u64 *memory_requirement, struct kvar_state *memory, void *config) {
+	(void)config;
 	*memory_requirement = sizeof(kvar_state);
 
 	if (!memory) {
@@ -394,6 +395,7 @@ static void kvar_console_command_string_set (console_command_context context) {
 }
 
 static void kvar_console_command_print_all (console_command_context context) {
+	(void)context;
 	// All kvars
 	for (u32 i = 0; i < KVAR_MAX_COUNT; ++i) {
 		kvar_entry *entry = &state_ptr->values[i];

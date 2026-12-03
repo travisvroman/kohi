@@ -31,6 +31,8 @@ static b8 on_y_drag (kui_state *state, kui_control self, struct kui_mouse_event 
 static b8 on_y_drag_end (kui_state *state, kui_control self, struct kui_mouse_event event);
 
 kui_control kui_scrollable_control_create (kui_state *state, const char *name, vec2 size, b8 scroll_x, b8 scroll_y) {
+	(void)scroll_x;
+	(void)scroll_y;
 	kui_control handle = kui_base_control_create(state, name, KUI_CONTROL_TYPE_SCROLLABLE);
 
 	kui_base_control *base = kui_system_get_base(state, handle);
@@ -108,7 +110,7 @@ kui_control kui_scrollable_control_create (kui_state *state, const char *name, v
 		vec2 cs = state->atlas.scrollbar.corner_size;
 		vec2i local_corner_px_size = (vec2i){cps.x, cps.y};
 		vec2i local_corner_size = (vec2i){cs.x, cs.y};
-		KASSERT(nine_slice_create(base->name, (vec2i){typed_control->scrollbar_width + 8, 100}, atlas_size, atlas_min, atlas_max, local_corner_px_size, local_corner_size, &typed_control->scrollbar_y.bg));
+		KASSERT(nine_slice_create((vec2i){typed_control->scrollbar_width + 8, 100}, atlas_size, atlas_min, atlas_max, local_corner_px_size, local_corner_size, &typed_control->scrollbar_y.bg));
 		typed_control->scrollbar_y.bg_transform = ktransform_create(0);
 		ktransform_parent_set(typed_control->scrollbar_y.bg_transform, base->ktransform);
 
@@ -352,6 +354,9 @@ void kui_scrollable_control_scroll_y_set (kui_state *state, kui_control self, f3
 	recalculate(state, typed_control);
 }
 void kui_scrollable_control_scroll_x_set (kui_state *state, kui_control self, f32 pos) {
+	(void)state;
+	(void)self;
+	(void)pos;
 }
 
 void kui_scrollable_set_content_size (kui_state *state, kui_control self, f32 width, f32 height) {
@@ -379,6 +384,7 @@ b8 kui_scrollable_can_scroll_y (kui_state *state, kui_control self) {
 }
 
 static b8 dec_y_on_clicked (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 	kui_base_control *button_base = kui_system_get_base(state, self);
 	KASSERT(button_base);
 	kui_control parent = button_base->parent;
@@ -389,6 +395,7 @@ static b8 dec_y_on_clicked (struct kui_state *state, kui_control self, struct ku
 }
 
 static b8 inc_y_on_clicked (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 	kui_base_control *button_base = kui_system_get_base(state, self);
 	KASSERT(button_base);
 	kui_control parent = button_base->parent;

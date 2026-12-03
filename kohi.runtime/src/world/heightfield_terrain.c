@@ -27,6 +27,7 @@
 #define HF_TERRAIN_TRACE 0
 
 static void generate_normals (u32 vertex_count, hf_vertex_3d *vertices, u32 index_count, u32 *indices) {
+	(void)vertex_count;
 	for (u32 i = 0; i < index_count; i += 3) {
 		u32 i0 = indices[i + 0];
 		u32 i1 = indices[i + 1];
@@ -46,6 +47,7 @@ static void generate_normals (u32 vertex_count, hf_vertex_3d *vertices, u32 inde
 }
 
 static void generate_tangents (u32 vertex_count, hf_vertex_3d *vertices, u32 index_count, u32 *indices) {
+	(void)vertex_count;
 	for (u32 i = 0; i < index_count; i += 3) {
 		u32 i0 = indices[i + 0];
 		u32 i1 = indices[i + 1];

@@ -83,6 +83,7 @@ void button_create_internal (kui_state *state, kui_window_control *typed_data, k
 }*/
 
 kui_control kui_window_control_create (kui_state *state, const char *name, kui_window_flags flags) {
+	(void)flags;
 	// TODO: finish internal create and call from here.
 	kui_control handle = kui_base_control_create(state, name, KUI_CONTROL_TYPE_BUTTON);
 	kui_base_control *base = kui_system_get_base(state, handle);
@@ -118,6 +119,12 @@ kui_control kui_window_control_create_with_title (kui_state *state, const char *
 
 kui_control kui_window_control_create_dialog (kui_state *state, const char *name, kui_font_data font, const char *title, const char *body, kui_window_flags flags) {
 	// TODO:
+	(void)state;
+	(void)name;
+	(void)font;
+	(void)title;
+	(void)body;
+	(void)flags;
 
 	return INVALID_KUI_CONTROL;
 }

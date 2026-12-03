@@ -154,6 +154,7 @@ static void set_state (kui_state *state, kui_checkbox_control *typed_data, kui_c
 }
 
 static b8 on_click (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 	kui_base_control *base = kui_system_get_base(state, self);
 	KASSERT(base);
 	kui_checkbox_control *typed_data = (kui_checkbox_control *)base;

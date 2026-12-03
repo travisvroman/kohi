@@ -70,5 +70,8 @@ b8 debug_grid_unload (debug_grid *grid) {
 }
 
 b8 debug_grid_update (debug_grid *grid) {
+	if (grid) {
+		//
+	}
 	return true;
 }

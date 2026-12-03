@@ -89,7 +89,6 @@ static struct kscene *get_current_render_scene (application *app);
 static kcamera get_current_render_camera (application *app);
 
 static void setup_keymaps (application *app);
-static void remove_keymaps (application *app);
 
 static f32 get_engine_delta_time (void);
 static f32 get_engine_total_time (void);
@@ -1037,10 +1036,6 @@ static void setup_keymaps (application *app) {
 #endif
 }
 
-static void remove_keymaps (application *app) {
-	//
-}
-
 static f32 get_engine_delta_time (void) {
 	ktimeline engine = ktimeline_system_get_engine();
 	return ktimeline_system_delta_get(engine);
@@ -1082,6 +1077,7 @@ static void game_register_commands (application *app) {
 }
 
 static void game_unregister_commands (application *app) {
+	(void)app;
 	KASSERT(console_command_unregister("exit"));
 	KASSERT(console_command_unregister("quit"));
 	KASSERT(console_command_unregister("load_scene"));
@@ -1092,6 +1088,8 @@ static void game_unregister_commands (application *app) {
 }
 
 static b8 game_on_mouse_move (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)sender;
+	(void)context;
 	application *app = (application *)listener_inst;
 	application_state *state = app->state;
 
@@ -1116,6 +1114,8 @@ static b8 game_on_mouse_move (u16 code, void *sender, void *listener_inst, event
 }
 
 static b8 game_on_drag (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)code;
+	(void)sender;
 	application *app = (application *)listener_inst;
 	application_state *state = app->state;
 
@@ -1138,6 +1138,7 @@ static b8 game_on_drag (u16 code, void *sender, void *listener_inst, event_conte
 /* KAPI void kquick_sort(u64 type_size, void* data, i32 low_index, i32 high_index, PFN_kquicksort_compare compare_pfn); */
 
 static b8 game_on_button (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)sender;
 	if (code == EVENT_CODE_BUTTON_PRESSED) {
 		//
 	} else if (code == EVENT_CODE_BUTTON_RELEASED) {
@@ -1163,6 +1164,7 @@ static b8 game_on_button (u16 code, void *sender, void *listener_inst, event_con
 }
 
 static b8 game_on_event (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)sender;
 	application *app = (application *)listener_inst;
 
 	switch (code) {
@@ -1205,6 +1207,7 @@ static void trigger_scene_unload (console_command_context context) {
 }
 
 static void game_command_exit (console_command_context context) {
+	(void)context;
 	KDEBUG("game exit called!");
 	event_fire(EVENT_CODE_APPLICATION_QUIT, 0, (event_context){});
 }

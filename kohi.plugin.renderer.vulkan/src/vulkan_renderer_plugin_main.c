@@ -132,6 +132,7 @@ b8 kohi_plugin_renderer_vulkan_create (kruntime_plugin *out_plugin) {
 }
 
 void kohi_plugin_renderer_vulkan_destroy (kruntime_plugin *plugin) {
+	(void)plugin;
 	// NOTE: this is taken care of internally
 	// if (plugin && plugin->plugin_state) {
 	//     kfree(plugin->plugin_state, plugin->plugin_state_size, MEMORY_TAG_RENDERER);

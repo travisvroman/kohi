@@ -173,6 +173,7 @@ void renderer_system_destroy_config (renderer_system_config *config) {
 }
 
 static b8 renderer_on_event (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)sender;
 	if (code == EVENT_CODE_KVAR_CHANGED) {
 		renderer_system_state *state = listener_inst;
 		kvar_change *change = context.data.custom_data.data;
@@ -1351,11 +1352,13 @@ b8 renderer_pcf_enabled (struct renderer_system_state *state) {
 }
 
 u16 renderer_max_bound_texture_count_get (struct renderer_system_state *state) {
+	(void)state;
 	// NOTE: while the backend could allow for more, most "non-bindless" APIs have a limit of 16.
 	return 16;
 }
 
 u16 renderer_max_bound_sampler_count_get (struct renderer_system_state *state) {
+	(void)state;
 	// NOTE: while the backend could allow for more, most "non-bindless" APIs have a limit of 16.
 	return 16;
 }

@@ -689,6 +689,7 @@ void kscene_destroy (struct kscene *scene) {
 }
 
 static void recalculate_transforms (kscene *scene, base_entity *parent, kentity child_handle) {
+	(void)parent;
 	KASSERT(child_handle != KENTITY_INVALID);
 	base_entity *child = get_entity_base(scene, child_handle);
 	mat4 bvh_extents_transform = ktransform_world_get(child->transform); // child_world;
@@ -840,6 +841,7 @@ void kscene_on_window_resize (struct kscene *scene, const struct kwindow *window
 }
 
 b8 kscene_update (struct kscene *scene, struct frame_data *p_frame_data) {
+	(void)p_frame_data;
 	if (scene) {
 		// If inital assets are all loaded, then it can be said that pre-loading is complete.
 		if (scene->state == KSCENE_STATE_LOADING && scene->queued_initial_asset_loads < 1) {
@@ -1664,6 +1666,7 @@ void kscene_get_shadow_properties (
 }
 
 static b8 raycast_hits_sphere (const char *type_str, ktransform transform, f32 radius, const ray *r, raycast_hit *out_hit) {
+	(void)type_str;
 
 	vec3 pos = ktransform_world_position_get(transform);
 
@@ -1688,6 +1691,11 @@ static b8 raycast_hits_sphere (const char *type_str, ktransform transform, f32 r
 }
 
 static b8 on_raycast_hit (bvh_userdata user, bvh_id id, const ray *r, f32 min, f32 max, f32 dist, vec3 pos, void *context, raycast_hit *out_hit) {
+	(void)id;
+	(void)min;
+	(void)max;
+	(void)dist;
+	(void)pos;
 	kscene *scene = (kscene *)context;
 
 	kentity entity = (kentity)user;
@@ -1921,6 +1929,7 @@ void kscene_set_entity_name (struct kscene *scene, kentity entity, kname name) {
 }
 
 kentity_type kscene_get_entity_type (struct kscene *scene, kentity entity) {
+	(void)scene;
 	return kentity_unpack_type(entity);
 }
 
@@ -2875,6 +2884,11 @@ hm_terrain_render_data *kscene_get_hm_terrain_render_data (
 	u16 *out_terrain_count) {
 
 	// FIXME: implement this
+	(void)scene;
+	(void)p_frame_data;
+	(void)frustum;
+	(void)flags;
+	(void)out_terrain_count;
 
 	return 0;
 }
@@ -2884,6 +2898,8 @@ hf_terrain_render_data kscene_get_hf_terrain_render_data (
 	struct frame_data *p_frame_data,
 	kfrustum *frustum,
 	u32 flags) {
+
+	(void)flags;
 
 	hf_terrain_render_data data = {0};
 
@@ -2996,6 +3012,9 @@ kdebug_geometry_render_data *kscene_get_debug_render_data (
 	u32 flags,
 	u16 *out_geometry_count) {
 
+	(void)frustum;
+	(void)flags;
+
 	// If debug in general is not enabled, skip it.
 	if (!FLAG_GET(scene->flags, KSCENE_FLAG_DEBUG_ENABLED_BIT)) {
 		*out_geometry_count = 0;
@@ -3068,6 +3087,10 @@ kdebug_geometry_render_data kscene_get_editor_gizmo_render_data (
 	kdebug_geometry_render_data out_data = {0};
 
 	// FIXME: implement this
+	(void)scene;
+	(void)p_frame_data;
+	(void)frustum;
+	(void)flags;
 
 	return out_data;
 }
@@ -3079,6 +3102,9 @@ kwater_plane_render_data *kscene_get_water_plane_render_data (
 	kfrustum *frustum,
 	u32 flags,
 	u16 *out_water_plane_count) {
+
+	(void)frustum;
+	(void)flags;
 
 	*out_water_plane_count = darray_length(scene->water_planes);
 	kwater_plane_render_data *prd = p_frame_data->allocator.allocate(sizeof(kwater_plane_render_data) * *out_water_plane_count);
@@ -3111,6 +3137,8 @@ kentity *kscene_get_spawn_points (
 	u32 flags,
 	u16 *out_spawn_point_count) {
 
+	(void)flags;
+
 	KASSERT_DEBUG(scene);
 
 	*out_spawn_point_count = scene->spawn_points ? darray_length(scene->spawn_points) : 0;
@@ -3134,6 +3162,8 @@ klight_render_data *kscene_get_all_point_lights (
 	frame_data *p_frame_data,
 	u32 flags,
 	u16 *out_point_light_count) {
+
+	(void)flags;
 
 	if (scene) {
 		if (out_point_light_count) {
@@ -4147,6 +4177,8 @@ void kscene_cleanup_hierarchy (kscene_hierarchy_node *nodes, u32 count) {
 }
 
 static void notify_initial_load_entity_started (kscene *scene, kentity entity) {
+	(void)entity;
+
 	// Only counts as initial load if currently in the 'loading' state.
 	if (scene->state == KSCENE_STATE_LOADING || scene->state == KSCENE_STATE_PARSING_CONFIG) {
 		scene->queued_initial_asset_loads++;
@@ -4156,6 +4188,7 @@ static void notify_initial_load_entity_started (kscene *scene, kentity entity) {
 
 // Handles notifications of initial asset load completion and updates counts.
 static void notify_initial_load_entity_complete (kscene *scene, kentity entity) {
+	(void)entity;
 	if (scene->state == KSCENE_STATE_LOADING || scene->state == KSCENE_STATE_PARSING_CONFIG) {
 		scene->queued_initial_asset_loads--;
 		KTRACE("(-) Scene queued initial asset loads is now: %u", scene->queued_initial_asset_loads);

@@ -84,7 +84,7 @@ typedef u32 kmaterial_standard_flags;
 static b8 on_material_loaded (u16 code, void *sender, void *listener_inst, event_context data);
 static b8 on_material_unloaded (u16 code, void *sender, void *listener_inst, event_context data);
 
-b8 kmaterial_renderer_initialize (kmaterial_renderer *out_state, u32 max_material_count, u32 max_material_instance_count) {
+b8 kmaterial_renderer_initialize (kmaterial_renderer *out_state, u32 max_material_count) {
 
 	out_state->max_material_count = max_material_count;
 	out_state->renderer = engine_systems_get()->renderer_system;
@@ -653,6 +653,8 @@ void kmaterial_renderer_apply_immediates (kmaterial_renderer *state, kmaterial_i
 }
 
 static b8 on_material_loaded (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)code;
+	(void)sender;
 	kmaterial_renderer *state;
 	kmaterial_data *material;
 	kshader shader;
@@ -680,6 +682,8 @@ static b8 on_material_loaded (u16 code, void *sender, void *listener_inst, event
 }
 
 static b8 on_material_unloaded (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)code;
+	(void)sender;
 	kmaterial_renderer *state;
 	kmaterial_data *material;
 	kshader shader;

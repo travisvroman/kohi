@@ -98,6 +98,7 @@ static void combine_asset_pixel_data (kasset_image **assets, u32 count, u32 expe
 static b8 texture_apply_asset_data (ktexture t, kname name, const ktexture_load_options *options, kasset_image **assets);
 
 static void on_texture_system_dump (console_command_context context) {
+	(void)context;
 	texture_system_state *state = engine_systems_get()->texture_system;
 	for (u32 i = 0; i < state->config.max_texture_count; ++i) {
 		// Skip "free" slots.
@@ -157,7 +158,7 @@ b8 texture_system_initialize (u64 *memory_requirement, void *state, void *config
 }
 
 void texture_system_shutdown (void *state) {
-	if (state_ptr) {
+	if (state) {
 		release_default_textures(state_ptr);
 
 		texture_system_config *typed_config = &state_ptr->config;
@@ -1062,6 +1063,7 @@ static void release_default_textures (texture_system_state *state) {
 }
 
 static void texture_kasset_image_loaded (void *listener, kasset_image *asset) {
+	(void)asset;
 	texture_asset_load_listener_context *context = (texture_asset_load_listener_context *)listener;
 
 	context->loaded_asset_count++;

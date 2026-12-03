@@ -16,6 +16,7 @@
 static klight create_new_handle (light_system_state *state);
 
 b8 light_system_initialize (u64 *memory_requirement, light_system_state *memory, void *config) {
+	(void)config;
 	*memory_requirement = sizeof(light_system_state);
 	if (!memory) {
 		return true;
@@ -42,6 +43,7 @@ void light_system_shutdown (light_system_state *state) {
 }
 
 void light_system_frame_prepare (light_system_state *state, frame_data *p_frame_data) {
+	(void)p_frame_data;
 	void *memory = renderer_renderbuffer_get_mapped_memory(engine_systems_get()->renderer_system, state->lighting_global_ssbo);
 
 	for (u16 i = 0; i < MAX_GLOBAL_SSBO_LIGHTS; ++i) {

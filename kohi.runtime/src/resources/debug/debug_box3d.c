@@ -32,7 +32,9 @@ b8 debug_box3d_create (vec3 size, ktransform parent_ktransform, debug_box3d *out
 }
 
 void debug_box3d_destroy (debug_box3d *box) {
-	// TODO: zero out, etc.
+	if (box) {
+		// TODO: zero out, etc.
+	}
 }
 
 void debug_box3d_parent_set (debug_box3d *box, ktransform parent_ktransform) {
@@ -75,6 +77,7 @@ void debug_box3d_points_set (debug_box3d *box, vec3 points[8]) {
 }
 
 void debug_box3d_render_frame_prepare (debug_box3d *box, const struct frame_data *p_frame_data) {
+	(void)p_frame_data;
 	if (!box || !box->is_dirty) {
 		return;
 	}
@@ -124,6 +127,9 @@ b8 debug_box3d_unload (debug_box3d *box) {
 }
 
 b8 debug_box3d_update (debug_box3d *box) {
+	if (box) {
+		//
+	}
 	return true;
 }
 

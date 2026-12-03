@@ -104,6 +104,8 @@ static void *frame_allocator_allocate (u64 size) {
 	return linear_allocator_allocate(&engine_state->frame_allocator, size);
 }
 static void frame_allocator_free (void *block, u64 size) {
+	(void)block;
+	(void)size;
 	// NOTE: Linear allocator doesn't free, so this is a no-op
 	/* if (engine_state) {
 	} */
@@ -138,14 +140,10 @@ static b8 load_game_lib (application *app);
 static void watched_file_updated (u32 watcher_id, const char *file_path, b8 is_binary, void *context);
 
 static void on_memory_dump (console_command_context context) {
+	(void)context;
 	char *mem_usage = get_memory_usage_str();
 	KINFO(mem_usage);
 	string_free(mem_usage);
-}
-
-// TODO: remove this
-static void test (const char *app_config_path, void *unused) {
-	KASSERT(app_config_path);
 }
 
 b8 engine_create (application *app, const char *app_config_path, const char *game_lib_name) {
@@ -724,7 +722,6 @@ b8 engine_create (application *app, const char *app_config_path, const char *gam
 		kmaterial_system_config material_sys_config = {0};
 		// FIXME: Should be configurable.
 		material_sys_config.max_material_count = 256;
-		material_sys_config.max_instance_count = 1024;
 		kmaterial_system_initialize(&systems->material_system_memory_requirement, 0, &material_sys_config);
 		systems->material_system = kallocate(systems->material_system_memory_requirement, MEMORY_TAG_ENGINE);
 		if (!kmaterial_system_initialize(&systems->material_system_memory_requirement, systems->material_system, &material_sys_config)) {
@@ -736,8 +733,7 @@ b8 engine_create (application *app, const char *app_config_path, const char *gam
 		KASSERT_MSG(
 			kmaterial_renderer_initialize(
 				systems->material_renderer,
-				material_sys_config.max_material_count,
-				material_sys_config.max_instance_count),
+				material_sys_config.max_material_count),
 			"Failed to initialize material renderer.");
 
 		// Setup default materials in material system. Must be done after the renderer is initialized
@@ -1125,6 +1121,9 @@ struct kwindow *engine_active_window_get (void) {
 }
 
 static b8 engine_on_event (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)sender;
+	(void)listener_inst;
+	(void)context;
 	switch (code) {
 	case EVENT_CODE_APPLICATION_QUIT: {
 		KINFO("EVENT_CODE_APPLICATION_QUIT recieved, shutting down.\n");
@@ -1190,6 +1189,7 @@ static void engine_on_paste (kclipboard_context context) {
 }
 
 static b8 engine_log_file_write (void *engine_state, log_level level, const char *message) {
+	(void)level;
 	engine_state_t *engine = engine_state;
 	// Append to log file
 	if (engine && engine->log_file_handle.is_valid) {
@@ -1268,6 +1268,8 @@ static b8 load_game_lib (application *app) {
 }
 
 static void watched_file_updated (u32 watcher_id, const char *file_path, b8 is_binary, void *context) {
+	(void)file_path;
+	(void)is_binary;
 	/* b8 watched_file_updated(u16 code, void* sender, void* listener_inst, event_context context) { */
 	application *app = (application *)context;
 	if (watcher_id == app->game_library.watch_id) {

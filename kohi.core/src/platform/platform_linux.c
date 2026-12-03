@@ -406,6 +406,7 @@ static gamepad_button gamepad_get_button (u16 vendor_id, u16 product_id, u32 but
 static b8 gamepad_try_set_player_index_led (platform_gamepad_device *device, i32 index);
 
 b8 platform_system_startup (u64 *memory_requirement, struct platform_state *state, platform_system_config *config) {
+	(void)config;
 	*memory_requirement = sizeof(platform_state);
 	if (state == 0) {
 		return true;
@@ -543,6 +544,7 @@ void platform_system_shutdown (struct platform_state *state) {
 }
 
 b8 platform_window_create (const kwindow_config *config, struct kwindow *window, b8 show_immediately) {
+	(void)show_immediately;
 	if (!window) {
 		return false;
 	}
@@ -1170,6 +1172,7 @@ b8 platform_pump_messages (void) {
 }
 
 void *platform_allocate (u64 size, b8 aligned) {
+	(void)aligned;
 	void *p = (void *)syscall6(
 		SYS_mmap,
 		0, /* let kernel choose address */
@@ -1189,12 +1192,14 @@ void *platform_allocate (u64 size, b8 aligned) {
 	return p;
 }
 void platform_free (const void *block, b8 aligned, u64 size) {
+	(void)aligned;
 	if (block) {
 		syscall2(SYS_munmap, (i64)block, (i64)size);
 	}
 }
 
 void platform_console_write (struct platform_state *platform, log_level level, const char *message) {
+	(void)platform;
 	b8 is_error = (level == LOG_LEVEL_ERROR || level == LOG_LEVEL_FATAL);
 	const char *colour_strings[] = {"0;41", "1;31", "1;33", "1;32", "1;34", "1;30"};
 	const char *output = string_format("\033[%sm%s\033[0m", colour_strings[level], message);
@@ -1284,6 +1289,7 @@ void platform_register_gamepad_callbacks (platform_gamepad_callbacks callbacks) 
 }
 
 platform_error_code platform_copy_file (const char *source, const char *dest, b8 overwrite_if_exists) {
+	(void)overwrite_if_exists;
 	platform_error_code ret_code = PLATFORM_ERROR_SUCCESS;
 	i32 source_fd = -1;
 	i32 dest_fd = -1;
@@ -1402,6 +1408,7 @@ static b8 register_watch (
 	platform_filewatcher_file_deleted_callback watcher_deleted_callback,
 	void *watcher_deleted_context,
 	u32 *out_watch_id) {
+	(void)is_binary;
 
 	if (!state_ptr || !file_path || !out_watch_id) {
 		if (out_watch_id) {
@@ -3175,6 +3182,7 @@ static b8 sixaxis_get_led_device_path (const char *evdev_path, char **out_path, 
 // Returns an xpad LED brightness sfs path belonging to the given input device.
 // Returns KNULL on error.
 static const char *find_xpad_led (const char *input_path) {
+	(void)input_path;
 	DIR *dir = opendir(SYSFS_LEDS);
 	if (!dir) {
 		return KNULL;

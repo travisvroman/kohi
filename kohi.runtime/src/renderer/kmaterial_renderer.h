@@ -174,7 +174,7 @@ typedef struct kmaterial_renderer {
 	b8 current_uses_animated;
 } kmaterial_renderer;
 
-KAPI b8 kmaterial_renderer_initialize (kmaterial_renderer *out_state, u32 max_material_count, u32 max_material_instance_count);
+KAPI b8 kmaterial_renderer_initialize (kmaterial_renderer *out_state, u32 max_material_count);
 KAPI void kmaterial_renderer_shutdown (kmaterial_renderer *state);
 
 KAPI void kmaterial_renderer_update (kmaterial_renderer *state);

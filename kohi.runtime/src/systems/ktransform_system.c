@@ -206,6 +206,7 @@ static i32 transform_depth_kquicksort_compare_desc (void *a, void *b) {
 }
 
 b8 ktransform_system_update (ktransform_system_state *state, struct frame_data *p_frame_data) {
+	(void)p_frame_data;
 	struct kmatrix_system_state *matrix_system = engine_systems_get()->matrix_system;
 
 	// Sort the dirty list by depth.
@@ -373,6 +374,8 @@ ktransform ktransform_from_position_rotation_scale (vec3 position, quat rotation
 }
 
 ktransform ktransform_from_matrix (mat4 m, u64 user) {
+	(void)m;
+	(void)user;
 	// TODO: decompose matrix
 	KASSERT_MSG(false, "Not implemented.");
 	return KTRANSFORM_INVALID;

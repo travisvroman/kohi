@@ -2365,24 +2365,28 @@ static char *f64_to_cstring_internal (f64 value, char *out, u8 decimals) {
 }
 
 kstring kstring_append_i8 (kstring string, i8 i) {
+	(void)string;
 	char buf[20];
 	i64_to_cstring_internal(i, buf);
 
 	return kstring_from_cstring(buf);
 }
 kstring kstring_append_i16 (kstring string, i16 i) {
+	(void)string;
 	char buf[20];
 	i64_to_cstring_internal(i, buf);
 
 	return kstring_from_cstring(buf);
 }
 kstring kstring_append_i32 (kstring string, i32 i) {
+	(void)string;
 	char buf[20];
 	i64_to_cstring_internal(i, buf);
 
 	return kstring_from_cstring(buf);
 }
 kstring kstring_append_i64 (kstring string, i64 i) {
+	(void)string;
 	char buf[20];
 	i64_to_cstring_internal(i, buf);
 
@@ -2390,24 +2394,28 @@ kstring kstring_append_i64 (kstring string, i64 i) {
 }
 
 kstring kstring_append_u8 (kstring string, u8 u) {
+	(void)string;
 	char buf[20];
 	u64_to_cstring_internal(u, buf);
 
 	return kstring_from_cstring(buf);
 }
 kstring kstring_append_u16 (kstring string, u16 u) {
+	(void)string;
 	char buf[20];
 	u64_to_cstring_internal(u, buf);
 
 	return kstring_from_cstring(buf);
 }
 kstring kstring_append_u32 (kstring string, u32 u) {
+	(void)string;
 	char buf[20];
 	u64_to_cstring_internal(u, buf);
 
 	return kstring_from_cstring(buf);
 }
 kstring kstring_append_u64 (kstring string, u64 u) {
+	(void)string;
 	char buf[20];
 	u64_to_cstring_internal(u, buf);
 
@@ -2415,6 +2423,7 @@ kstring kstring_append_u64 (kstring string, u64 u) {
 }
 
 kstring kstring_append_f32 (kstring string, f32 f, u8 decimal_places) {
+	(void)string;
 	char buf[20];
 	f64_to_cstring_internal(f, buf, decimal_places);
 
@@ -2422,6 +2431,7 @@ kstring kstring_append_f32 (kstring string, f32 f, u8 decimal_places) {
 }
 
 kstring kstring_append_f64 (kstring string, f64 f, u8 decimal_places) {
+	(void)string;
 	char buf[20];
 	f64_to_cstring_internal(f, buf, decimal_places);
 

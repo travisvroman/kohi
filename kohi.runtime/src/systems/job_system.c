@@ -251,7 +251,7 @@ b8 job_system_initialize (u64 *job_system_memory_requirement, void *state, void 
 }
 
 void job_system_shutdown (void *state) {
-	if (state_ptr) {
+	if (state) {
 		state_ptr->running = false;
 
 		u64 thread_count = state_ptr->thread_count;
@@ -352,7 +352,8 @@ static void process_queue (ring_queue *queue, kmutex *queue_mutex) {
 }
 
 b8 job_system_update (void *state, struct frame_data *p_frame_data) {
-	if (!state_ptr || !state_ptr->running) {
+	(void)p_frame_data;
+	if (!state || !state_ptr->running) {
 		return false;
 	}
 
@@ -528,5 +529,7 @@ b8 job_system_query_job_complete (u16 job_id) {
 }
 
 b8 job_system_wait_for_jobs (u8 job_count, u16 job_ids) {
+	(void)job_count;
+	(void)job_ids;
 	return true;
 }

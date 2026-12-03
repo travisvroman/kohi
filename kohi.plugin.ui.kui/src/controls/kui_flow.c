@@ -99,6 +99,7 @@ typedef struct row_data {
 // Left/right/centered/spread doesn't matter here, just need to group controls into rows.
 // Returns darray built with frame allocator.
 static row_data *generate_rows (kui_state *state, kui_flow_control *control, frame_data *p_frame_data) {
+	(void)p_frame_data;
 	kui_base_control *base = &control->base;
 
 	u32 i = 0;
@@ -156,6 +157,7 @@ static row_data *generate_rows (kui_state *state, kui_flow_control *control, fra
 }
 
 static void reorder_rows (kui_state *state, kui_flow_control *control, row_data *rows) {
+	(void)state;
 	if (control->vertical == KUI_FLOW_VERTICAL_BOTTOM_TO_TOP) {
 		/* darray_reverse(rows); */
 		u32 len = darray_length(rows);
@@ -175,6 +177,7 @@ static void reorder_rows (kui_state *state, kui_flow_control *control, row_data 
 }
 
 static void relayout (kui_state *state, kui_flow_control *control, row_data *rows) {
+	(void)state;
 	f32 x_offset = 0, y_offset = 0;
 
 	u32 row_count = darray_length(rows);

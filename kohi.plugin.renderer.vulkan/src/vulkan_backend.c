@@ -268,7 +268,7 @@ b8 vulkan_renderer_backend_initialize (renderer_backend_interface *backend, cons
 
 	rhi->instance = context->instance;
 
-	if (!vulkan_loader_load_instance(rhi, context->instance)) {
+	if (!vulkan_loader_load_instance(rhi)) {
 		KERROR("Failed to load Vulkan instance functions. Renderer init failed.");
 		return false;
 	}
@@ -620,6 +620,7 @@ void vulkan_renderer_on_window_destroyed (renderer_backend_interface *backend, k
 }
 
 void vulkan_renderer_backend_on_window_resized (renderer_backend_interface *backend, const kwindow *window) {
+	(void)backend;
 	// Cold-cast the context
 	/* vulkan_context* context = (vulkan_context*)backend->internal_context; */
 	kwindow_renderer_backend_state *backend_window = window->renderer_state->backend_state;
@@ -639,11 +640,14 @@ void vulkan_renderer_end_debug_label (renderer_backend_interface *backend) {
 }
 
 b8 vulkan_renderer_frame_prepare (renderer_backend_interface *backend, struct frame_data *p_frame_data) {
+	(void)backend;
+	(void)p_frame_data;
 	// NOTE: this is an intentional no-op in this backend.
 	return true;
 }
 
 b8 vulkan_renderer_frame_prepare_window_surface (renderer_backend_interface *backend, struct kwindow *window, struct frame_data *p_frame_data) {
+	(void)p_frame_data;
 	// Cold-cast the context
 	vulkan_context *context = (vulkan_context *)backend->internal_context;
 	krhi_vulkan *rhi = &context->rhi;
@@ -758,6 +762,7 @@ b8 vulkan_renderer_frame_prepare_window_surface (renderer_backend_interface *bac
 }
 
 b8 vulkan_renderer_frame_command_list_begin (renderer_backend_interface *backend, struct frame_data *p_frame_data) {
+	(void)p_frame_data;
 	vulkan_context *context = (vulkan_context *)backend->internal_context;
 
 	// Begin recording commands.
@@ -799,6 +804,7 @@ b8 vulkan_renderer_frame_command_list_begin (renderer_backend_interface *backend
 }
 
 b8 vulkan_renderer_frame_command_list_end (renderer_backend_interface *backend, struct frame_data *p_frame_data) {
+	(void)p_frame_data;
 	vulkan_context *context = (vulkan_context *)backend->internal_context;
 	krhi_vulkan *rhi = &context->rhi;
 	vulkan_command_buffer *command_buffer = get_current_command_buffer(context);
@@ -997,6 +1003,7 @@ b8 vulkan_renderer_frame_command_list_end (renderer_backend_interface *backend, 
 }
 
 b8 vulkan_renderer_frame_submit (struct renderer_backend_interface *backend, struct frame_data *p_frame_data) {
+	(void)p_frame_data;
 	vulkan_context *context = (vulkan_context *)backend->internal_context;
 	kwindow_renderer_backend_state *window_backend = context->current_window->renderer_state->backend_state;
 	vulkan_command_buffer *command_buffer = get_current_command_buffer(context);
@@ -1033,6 +1040,7 @@ b8 vulkan_renderer_frame_submit (struct renderer_backend_interface *backend, str
 }
 
 b8 vulkan_renderer_frame_present (renderer_backend_interface *backend, struct kwindow *window, struct frame_data *p_frame_data) {
+	(void)p_frame_data;
 	// Cold-cast the context
 	vulkan_context *context = (vulkan_context *)backend->internal_context;
 	krhi_vulkan *rhi = &context->rhi;
@@ -1107,6 +1115,7 @@ void vulkan_renderer_scissor_set (renderer_backend_interface *backend, rect_2di 
 }
 
 void vulkan_renderer_scissor_reset (renderer_backend_interface *backend) {
+	(void)backend;
 	KASSERT_MSG(false, "don't do that ya dingus");
 	// Cold-cast the context
 	/* vulkan_context* context = (vulkan_context*)backend->internal_context;
@@ -1440,6 +1449,7 @@ void vulkan_renderer_begin_rendering (struct renderer_backend_interface *backend
 }
 
 void vulkan_renderer_end_rendering (struct renderer_backend_interface *backend, frame_data *p_frame_data) {
+	(void)p_frame_data;
 	vulkan_context *context = (vulkan_context *)backend->internal_context;
 	krhi_vulkan *rhi = &context->rhi;
 	// Since ending a rendering, will be in a secondary buffer.
@@ -1747,6 +1757,7 @@ void vulkan_renderer_colour_texture_prepare_for_present (renderer_backend_interf
 }
 
 void vulkan_renderer_texture_prepare_for_sampling (renderer_backend_interface *backend, ktexture t, ktexture_flag_bits flags) {
+	(void)flags;
 	// Cold-cast the context
 	vulkan_context *context = (vulkan_context *)backend->internal_context;
 	krhi_vulkan *rhi = &context->rhi;
@@ -1849,6 +1860,10 @@ vk_debug_callback (VkDebugUtilsMessageSeverityFlagBitsEXT message_severity,
 				   VkDebugUtilsMessageTypeFlagsEXT message_types,
 				   const VkDebugUtilsMessengerCallbackDataEXT *callback_data,
 				   void *user_data) {
+
+	(void)message_types;
+	(void)user_data;
+
 	switch (message_severity) {
 	default:
 	case VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT:
@@ -3438,6 +3453,7 @@ void vulkan_renderer_sampler_release (renderer_backend_interface *backend, ksamp
 }
 
 b8 vulkan_renderer_sampler_refresh (renderer_backend_interface *backend, ksampler_backend *sampler, texture_filter filter, texture_repeat repeat, f32 anisotropy, u32 mip_levels) {
+	(void)mip_levels;
 	KASSERT_DEBUG_MSG(*sampler != KSAMPLER_BACKEND_INVALID, "Invalid sampler provided.");
 	vulkan_context *context = (vulkan_context *)backend->internal_context;
 	krhi_vulkan *rhi = &context->rhi;
@@ -3602,16 +3618,19 @@ f32 vulkan_renderer_max_anisotropy_get (renderer_backend_interface *backend) {
 
 // Indicates if the provided buffer has device-local memory.
 static b8 vulkan_buffer_is_device_local (renderer_backend_interface *backend, vulkan_buffer *buffer) {
+	(void)backend;
 	return (buffer->memory_property_flags & VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT) == VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT;
 }
 
 // Indicates if the provided buffer has host-visible memory.
 static b8 vulkan_buffer_is_host_visible (renderer_backend_interface *backend, vulkan_buffer *buffer) {
+	(void)backend;
 	return (buffer->memory_property_flags & VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT) == VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT;
 }
 
 // Indicates if the provided buffer has host-coherent memory.
 static b8 vulkan_buffer_is_host_coherent (renderer_backend_interface *backend, vulkan_buffer *buffer) {
+	(void)backend;
 	return (buffer->memory_property_flags & VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) == VK_MEMORY_PROPERTY_HOST_COHERENT_BIT;
 }
 
@@ -3890,6 +3909,7 @@ b8 vulkan_buffer_bind (renderer_backend_interface *backend, krenderbuffer handle
 }
 
 b8 vulkan_buffer_unbind (renderer_backend_interface *backend, krenderbuffer handle) {
+	(void)backend;
 	if (handle == KRENDERBUFFER_INVALID) {
 		KERROR("%s - requires valid pointer to a buffer.", __FUNCTION__);
 		return false;
@@ -3915,6 +3935,8 @@ void vulkan_buffer_map_memory (renderer_backend_interface *backend, krenderbuffe
 }
 
 void vulkan_buffer_unmap_memory (renderer_backend_interface *backend, krenderbuffer handle, u64 offset, u64 size) {
+	(void)offset;
+	(void)size;
 	if (handle == KRENDERBUFFER_INVALID) {
 		KERROR("%s - requires a valid pointer to a buffer.", __FUNCTION__);
 		return;
@@ -4175,6 +4197,8 @@ void vulkan_renderer_gpu_profiler_initialize (renderer_backend_interface *backen
 }
 
 void vulkan_renderer_gpu_profiler_destroy (renderer_backend_interface *backend, kgpu_profiler *profiler) {
+	(void)profiler;
+	(void)backend;
 	// NOTE: probably will always be a no-op for this renderer.
 }
 void vulkan_renderer_gpu_profiler_begin_frame (renderer_backend_interface *backend, kgpu_profiler *profiler) {
@@ -4187,6 +4211,8 @@ void vulkan_renderer_gpu_profiler_begin_frame (renderer_backend_interface *backe
 	rhi->kvkCmdResetQueryPool(command_buffer->handle, context->query_pool, profiler->query_base, KGPU_PROFILE_MAX_TIMESTAMPS * 2);
 }
 void vulkan_renderer_gpu_profiler_end_frame (renderer_backend_interface *backend, kgpu_profiler *profiler) {
+	(void)profiler;
+	(void)backend;
 	// no-op for now
 }
 void vulkan_renderer_gpu_profiler_begin_event (renderer_backend_interface *backend, kgpu_profiler_eventid id) {
@@ -4964,11 +4990,9 @@ static b8 vulkan_descriptorset_update_and_bind (
  * @param allocationScope The allocation scope and lifetime.
  * @return A memory block if successful; otherwise 0.
  */
-static void *vulkan_alloc_allocation (
-	void *user_data,
-	size_t size,
-	size_t alignment,
-	VkSystemAllocationScope allocation_scope) {
+static void *vulkan_alloc_allocation (void *user_data, size_t size, size_t alignment, VkSystemAllocationScope allocation_scope) {
+	(void)user_data;
+	(void)allocation_scope;
 
 	// Null MUST be returned if this fails.
 	if (size == 0) {
@@ -4994,6 +5018,7 @@ static void *vulkan_alloc_allocation (
  * @param memory The allocation to be freed.
  */
 static void vulkan_alloc_free (void *user_data, void *memory) {
+	(void)user_data;
 	if (!memory) {
 #	ifdef KVULKAN_ALLOCATOR_TRACE
 		KTRACE("Block is null, nothing to free: %p", memory);
@@ -5038,12 +5063,8 @@ static void vulkan_alloc_free (void *user_data, void *memory) {
  * @param allocation_scope The scope and lifetime of the allocation.
  * @return A memory block if successful; otherwise 0.
  */
-static void *vulkan_alloc_reallocation (
-	void *user_data,
-	void *original,
-	size_t size,
-	size_t alignment,
-	VkSystemAllocationScope allocation_scope) {
+static void *vulkan_alloc_reallocation (void *user_data, void *original, size_t size, size_t alignment, VkSystemAllocationScope allocation_scope) {
+	(void)allocation_scope;
 	if (!original) {
 		return kallocate_aligned(size, (u16)alignment, MEMORY_TAG_VULKAN);
 	}
@@ -5114,9 +5135,10 @@ static void *vulkan_alloc_reallocation (
  * @param allocationType The type of internal allocation.
  * @param allocationScope The scope and lifetime of the allocation.
  */
-static void vulkan_alloc_internal_alloc (void *pUserData, size_t size,
-										 VkInternalAllocationType allocationType,
-										 VkSystemAllocationScope allocationScope) {
+static void vulkan_alloc_internal_alloc (void *user_data, size_t size, VkInternalAllocationType allocation_type, VkSystemAllocationScope allocation_scope) {
+	(void)user_data;
+	(void)allocation_type;
+	(void)allocation_scope;
 #	ifdef KVULKAN_ALLOCATOR_TRACE
 	KTRACE("External allocation of size: %llu", size);
 #	endif
@@ -5135,9 +5157,10 @@ static void vulkan_alloc_internal_alloc (void *pUserData, size_t size,
  * @param allocationType The type of internal allocation.
  * @param allocationScope The scope and lifetime of the allocation.
  */
-static void vulkan_alloc_internal_free (void *pUserData, size_t size,
-										VkInternalAllocationType allocationType,
-										VkSystemAllocationScope allocationScope) {
+static void vulkan_alloc_internal_free (void *user_data, size_t size, VkInternalAllocationType allocation_type, VkSystemAllocationScope allocation_scope) {
+	(void)user_data;
+	(void)allocation_type;
+	(void)allocation_scope;
 #	ifdef KVULKAN_ALLOCATOR_TRACE
 	KTRACE("External free of size: %llu", size);
 #	endif

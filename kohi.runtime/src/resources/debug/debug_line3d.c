@@ -72,6 +72,7 @@ void debug_line3d_points_set (debug_line3d *line, vec3 point_0, vec3 point_1) {
 }
 
 void debug_line3d_render_frame_prepare (debug_line3d *line, const struct frame_data *p_frame_data) {
+	(void)p_frame_data;
 	if (!line || !line->is_dirty) {
 		return;
 	}
@@ -114,6 +115,9 @@ b8 debug_line3d_unload (debug_line3d *line) {
 }
 
 b8 debug_line3d_update (debug_line3d *line) {
+	if (line) {
+		//
+	}
 	return true;
 }
 

@@ -274,7 +274,7 @@ void kforward_renderer_destroy (kforward_renderer *renderer) {
 	}
 }
 
-static void draw_geo_list (kforward_renderer *renderer, frame_data *p_frame_data, kdirectional_light_data directional_light, kmatrix_id view_id, kmatrix_id projection_id, f32 near_clip, f32 far_clip, vec4 clipping_plane, u32 meshes_by_material_count, kmaterial_render_data *meshes_by_material) {
+static void draw_geo_list (kforward_renderer *renderer, kdirectional_light_data directional_light, kmatrix_id view_id, kmatrix_id projection_id, f32 near_clip, f32 far_clip, vec4 clipping_plane, u32 meshes_by_material_count, kmaterial_render_data *meshes_by_material) {
 	for (u32 m = 0; m < meshes_by_material_count; ++m) {
 		kmaterial_render_data *material = &meshes_by_material[m];
 
@@ -734,7 +734,7 @@ static b8 scene_pass (
 		renderer_set_depth_bias(0.00f, 0.0f, -1.0f);
 	}
 	// static geometries
-	draw_geo_list(renderer, p_frame_data, directional_light, view_id, projection_id, near_clip, far_clip, clipping_plane, pass_data->opaque_meshes_by_material_count, pass_data->opaque_meshes_by_material);
+	draw_geo_list(renderer, directional_light, view_id, projection_id, near_clip, far_clip, clipping_plane, pass_data->opaque_meshes_by_material_count, pass_data->opaque_meshes_by_material);
 
 	if (do_depth_prepass) {
 		// Switch back on.
@@ -744,7 +744,7 @@ static b8 scene_pass (
 		renderer_set_depth_bias(0.0f, 0.0f, 0.0f);
 	}
 	// animated geometries
-	draw_geo_list(renderer, p_frame_data, directional_light, view_id, projection_id, near_clip, far_clip, clipping_plane, pass_data->animated_opaque_meshes_by_material_count, pass_data->animated_opaque_meshes_by_material);
+	draw_geo_list(renderer, directional_light, view_id, projection_id, near_clip, far_clip, clipping_plane, pass_data->animated_opaque_meshes_by_material_count, pass_data->animated_opaque_meshes_by_material);
 
 	// Draw the water planes
 	if (do_depth_prepass) {
@@ -840,10 +840,10 @@ static b8 scene_pass (
 	renderer_set_depth_write_enabled(false); */
 
 	// static transparent
-	draw_geo_list(renderer, p_frame_data, directional_light, view_id, projection_id, near_clip, far_clip, clipping_plane, pass_data->transparent_meshes_by_material_count, pass_data->transparent_meshes_by_material);
+	draw_geo_list(renderer, directional_light, view_id, projection_id, near_clip, far_clip, clipping_plane, pass_data->transparent_meshes_by_material_count, pass_data->transparent_meshes_by_material);
 
 	// animated transparent
-	draw_geo_list(renderer, p_frame_data, directional_light, view_id, projection_id, near_clip, far_clip, clipping_plane, pass_data->animated_transparent_meshes_by_material_count, pass_data->animated_transparent_meshes_by_material);
+	draw_geo_list(renderer, directional_light, view_id, projection_id, near_clip, far_clip, clipping_plane, pass_data->animated_transparent_meshes_by_material_count, pass_data->animated_transparent_meshes_by_material);
 
 	// Mesh end render
 	renderer_end_rendering(renderer->renderer_state, p_frame_data);
@@ -1520,6 +1520,8 @@ void kforward_renderer_register_stage_callback (kforward_renderer *renderer, kfo
 }
 
 b8 hf_terrain_on_loaded (u16 code, void *sender, void *listener_inst, event_context data) {
+	(void)code;
+	(void)sender;
 	kforward_renderer *renderer = listener_inst;
 	hf_terrain *t = (hf_terrain *)data.data.u64[0];
 	u32 instance_count = t->block_count_x * t->block_count_z;
@@ -1538,6 +1540,8 @@ b8 hf_terrain_on_loaded (u16 code, void *sender, void *listener_inst, event_cont
 }
 
 b8 hf_terrain_on_unloaded (u16 code, void *sender, void *listener_inst, event_context data) {
+	(void)code;
+	(void)sender;
 	kforward_renderer *renderer = listener_inst;
 	hf_terrain *t = (hf_terrain *)data.data.u64[0];
 	u32 instance_count = t->block_count_x * t->block_count_z;

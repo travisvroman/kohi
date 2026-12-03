@@ -377,6 +377,7 @@ static void texture_browser_open_internal (texture_browser *tb) {
 }
 
 static b8 texture_browser_confirm_button_clicked (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 	kui_base_control *base = kui_system_get_base(state, self);
 	texture_browser *tb = base->user_data;
 
@@ -398,6 +399,7 @@ static b8 texture_browser_confirm_button_clicked (struct kui_state *state, kui_c
 }
 
 static b8 texture_browser_cancel_button_clicked (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 	kui_base_control *base = kui_system_get_base(state, self);
 	texture_browser *tb = base->user_data;
 
@@ -411,6 +413,7 @@ static b8 texture_browser_cancel_button_clicked (struct kui_state *state, kui_co
 }
 
 static b8 texture_browser_import_button_clicked (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 // TODO: Should saving be allowed here? In general the editor wouldn't be available in non-debug builds, but...
 #if KOHI_DEBUG
 	kui_base_control *base = kui_system_get_base(state, self);
@@ -527,6 +530,7 @@ static void texture_browser_search_game_pak_checkbox_check_changed (struct kui_s
 }
 
 static b8 texture_browser_imagebox_clicked (struct kui_state *state, kui_control self, struct kui_mouse_event event) {
+	(void)event;
 	texture_browser_element_data *element_data = kui_control_get_user_data(state, self);
 
 	kui_base_control *base = kui_system_get_base(state, self);

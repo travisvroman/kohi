@@ -31,6 +31,15 @@ pool_allocator pool_allocator_create (u64 element_size, u64 capacity) {
 	return allocator;
 }
 void pool_allocator_destroy (pool_allocator *allocator) {
+	if (allocator) {
+		if (allocator->memory) {
+			kfree(allocator->memory);
+		}
+		if (allocator->free_list_nodes) {
+			kfree(allocator->free_list_nodes);
+		}
+		kzero_memory(allocator, sizeof(pool_allocator));
+	}
 }
 
 void *pool_allocator_allocate (pool_allocator *allocator, u32 *out_index) {

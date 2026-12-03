@@ -3,7 +3,6 @@
  * @copyright Kohi Game Engine is Copyright (c) Travis Vroman 2021-2026
  */
 
-
 // TODO:
 // - multi-axis rotations.
 // - Before editing begins, a copy of the transform should be taken beforehand to allow canceling of the operation.
@@ -297,6 +296,7 @@ void editor_gizmo_update (editor_gizmo *gizmo, kcamera camera) {
 }
 
 void editor_gizmo_render_frame_prepare (editor_gizmo *gizmo, const struct frame_data *p_frame_data) {
+	(void)p_frame_data;
 	if (gizmo && gizmo->is_dirty) {
 		editor_gizmo_mode_data *data = &gizmo->mode_data[gizmo->mode];
 		renderer_geometry_vertex_update(&data->geo, 0, data->vertex_count, data->vertices, false);
@@ -761,6 +761,7 @@ void editor_gizmo_interaction_end (editor_gizmo *gizmo) {
 }
 
 void editor_gizmo_handle_interaction (editor_gizmo *gizmo, kcamera camera, struct ray *r, editor_gizmo_interaction_type interaction_type) {
+	(void)camera;
 	if (!gizmo || !r) {
 		return;
 	}

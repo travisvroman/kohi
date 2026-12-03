@@ -15,6 +15,7 @@
 #include "strings/kname.h"
 
 void geometry_generate_normals (u32 vertex_count, vertex_3d *vertices, u32 index_count, u32 *indices) {
+	(void)vertex_count;
 	for (u32 i = 0; i < index_count; i += 3) {
 		u32 i0 = indices[i + 0];
 		u32 i1 = indices[i + 1];
@@ -34,6 +35,7 @@ void geometry_generate_normals (u32 vertex_count, vertex_3d *vertices, u32 index
 }
 
 void geometry_generate_tangents (u32 vertex_count, vertex_3d *vertices, u32 index_count, u32 *indices) {
+	(void)vertex_count;
 	for (u32 i = 0; i < index_count; i += 3) {
 		u32 i0 = indices[i + 0];
 		u32 i1 = indices[i + 1];

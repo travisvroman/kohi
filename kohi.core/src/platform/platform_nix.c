@@ -184,6 +184,7 @@ b8 kthread_is_active (kthread *thread) {
 }
 
 void kthread_sleep (kthread *thread, u64 ms) {
+	(void)thread;
 	platform_sleep(ms);
 }
 
@@ -200,6 +201,7 @@ b8 kthread_wait (kthread *thread) {
 }
 
 b8 kthread_wait_timeout (kthread *thread, u64 wait_ms) {
+	(void)wait_ms;
 	if (thread && thread->thread_id) {
 		KWARN("kthread_wait_timeout - timeout not supported on this platform.");
 		// TODO: Need a wait/notify loop to support timeout.
@@ -325,6 +327,8 @@ b8 kmutex_unlock (kmutex *mutex) {
 // NOTE: End mutexes
 
 b8 ksemaphore_create (ksemaphore *out_semaphore, u32 max_count, u32 start_count) {
+	(void)max_count;
+	(void)start_count;
 	if (!out_semaphore) {
 		return false;
 	}
@@ -385,6 +389,7 @@ b8 ksemaphore_signal (ksemaphore *semaphore) {
  * semaphore is signaled by ksemaphore_signal.
  */
 b8 ksemaphore_wait (ksemaphore *semaphore, u64 timeout_ms) {
+	(void)timeout_ms;
 	if (!semaphore || !semaphore->internal_data) {
 		return false;
 	}

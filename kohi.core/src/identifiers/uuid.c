@@ -14,13 +14,14 @@
 #	error "Full implementation of uuid does not exist"
 #endif
 
-void uuid_seed (u64 seed){
+void uuid_seed (u64 seed) {
+	(void)seed;
 #ifdef UUID_QUICK_AND_DIRTY
 // NOTE: does nothing, for now...
 #endif
 }
 
-uuid uuid_generate(void) {
+uuid uuid_generate (void) {
 	uuid buf = {0};
 #ifdef UUID_QUICK_AND_DIRTY
 	// NOTE: this implementation does not guarantee any form of uniqueness as it just

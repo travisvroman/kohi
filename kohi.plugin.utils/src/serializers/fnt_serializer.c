@@ -19,6 +19,8 @@
 static b8 import_fnt_file (const char *fnt_file_text, fnt_source_asset *out_mtl_source_asset);
 
 b8 fnt_serializer_serialize (const fnt_source_asset *source_asset, const char **out_file_text) {
+	(void)source_asset;
+	(void)out_file_text;
 	KASSERT_MSG(false, "Not yet implemented");
 	return false;
 }

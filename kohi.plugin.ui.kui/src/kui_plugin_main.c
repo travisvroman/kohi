@@ -86,5 +86,9 @@ b8 kohi_plugin_ui_kui_frame_prepare (struct kruntime_plugin *plugin, struct fram
 }
 
 void kohi_plugin_ui_kui_on_window_resized (void *plugin_state, struct kwindow *window, u16 width, u16 height) {
+	(void)plugin_state;
+	(void)window;
+	(void)width;
+	(void)height;
 	// TODO: resize logic.
 }

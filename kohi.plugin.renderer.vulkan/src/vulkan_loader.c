@@ -35,7 +35,7 @@ b8 vulkan_loader_load_core (krhi_vulkan *rhi) {
 	return rhi->kvkGetInstanceProcAddr != 0;
 }
 
-b8 vulkan_loader_load_instance (krhi_vulkan *rhi, VkInstance instance) {
+b8 vulkan_loader_load_instance (krhi_vulkan *rhi) {
 	if (!rhi) {
 		return false;
 	}
@@ -59,7 +59,7 @@ b8 vulkan_loader_load_instance (krhi_vulkan *rhi, VkInstance instance) {
 
 	return true;
 }
-b8 vulkan_loader_load_device (krhi_vulkan *rhi, VkDevice device) {
+b8 vulkan_loader_load_device (krhi_vulkan *rhi) {
 	if (!rhi) {
 		return false;
 	}

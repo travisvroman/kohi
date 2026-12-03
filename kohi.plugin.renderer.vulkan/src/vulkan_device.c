@@ -45,8 +45,7 @@ static b8 physical_device_meets_requirements (
 	const VkPhysicalDeviceProperties *properties,
 	const VkPhysicalDeviceFeatures *features,
 	const vulkan_physical_device_requirements *requirements,
-	vulkan_physical_device_queue_family_info *out_queue_family_info,
-	vulkan_swapchain_support_info *out_swapchain_support);
+	vulkan_physical_device_queue_family_info *out_queue_family_info);
 
 b8 vulkan_device_create (vulkan_context *context, b8 require_discrete_gpu) {
 	if (!select_physical_device(context, require_discrete_gpu)) {
@@ -224,7 +223,7 @@ b8 vulkan_device_create (vulkan_context *context, b8 require_discrete_gpu) {
 	rhi->device = context->device.logical_device;
 
 	// Load device functions immediately after device creation.
-	if (!vulkan_loader_load_device(rhi, context->device.logical_device)) {
+	if (!vulkan_loader_load_device(rhi)) {
 		KERROR("Failed to load Vulkan device functions. Renderer init failed.");
 		return false;
 	}
@@ -518,8 +517,7 @@ static b8 select_physical_device (vulkan_context *context, b8 require_discrete_g
 			&properties,
 			&features,
 			&requirements,
-			&queue_info,
-			&context->device.swapchain_support);
+			&queue_info);
 
 		if (result) {
 			KINFO("Selected device: '%s'.", properties.deviceName);
@@ -614,8 +612,7 @@ static b8 physical_device_meets_requirements (
 	const VkPhysicalDeviceProperties *properties,
 	const VkPhysicalDeviceFeatures *features,
 	const vulkan_physical_device_requirements *requirements,
-	vulkan_physical_device_queue_family_info *out_queue_info,
-	vulkan_swapchain_support_info *out_swapchain_support) {
+	vulkan_physical_device_queue_family_info *out_queue_info) {
 
 	krhi_vulkan *rhi = &context->rhi;
 	// Evaluate device properties to determine if it meets the needs of our applcation.

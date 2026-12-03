@@ -484,6 +484,7 @@ u32 vfs_asset_watch (vfs_state *state, kname asset_name, kname package_name, b8 
 }
 
 b8 vfs_asset_unwatch (vfs_state *state, u32 watch_id) {
+	(void)state;
 	return platform_unwatch_file(watch_id);
 }
 #endif

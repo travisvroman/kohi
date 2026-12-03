@@ -114,11 +114,11 @@ static void push_token (kson_token *t, kson_parser *parser) {
 }
 
 static void report_warning (const kson_parser *parser, const char *message) {
-	KWARN("%s at position %u. (line=%u, char=%u).", parser->position, parser->current_line, parser->current_col);
+	KWARN("%s at position %u. (line=%u, char=%u).", message, parser->position, parser->current_line, parser->current_col);
 }
 
 static void report_error (const kson_parser *parser, const char *message) {
-	KERROR("%s at position %u. (line=%u, char=%u).", parser->position, parser->current_line, parser->current_col);
+	KERROR("%s at position %u. (line=%u, char=%u).", message, parser->position, parser->current_line, parser->current_col);
 }
 
 b8 kson_parser_tokenize (kson_parser *parser, const char *source) {
@@ -1921,7 +1921,7 @@ b8 kson_object_property_value_get_string (const kson_object *object, const char 
 	return true;
 }
 
-static const char *kson_object_property_value_get_string_reference (const kson_object *object, const char *name, const char *target_type) {
+static const char *kson_object_property_value_get_string_reference (const kson_object *object, const char *name) {
 	i32 index = kson_object_property_index_get(object, name);
 	if (index == -1) {
 		return 0;
@@ -1941,7 +1941,7 @@ b8 kson_object_property_value_get_mat4 (const kson_object *object, const char *n
 		return false;
 	}
 
-	const char *str = kson_object_property_value_get_string_reference(object, name, "mat4");
+	const char *str = kson_object_property_value_get_string_reference(object, name);
 	return string_to_mat4(str, out_value);
 }
 
@@ -1950,7 +1950,7 @@ b8 kson_object_property_value_get_rect_2di (const kson_object *object, const cha
 		return false;
 	}
 
-	const char *str = kson_object_property_value_get_string_reference(object, name, "vec4");
+	const char *str = kson_object_property_value_get_string_reference(object, name);
 	return string_to_rect_2di(str, out_value);
 }
 
@@ -1959,7 +1959,7 @@ b8 kson_object_property_value_get_vec4 (const kson_object *object, const char *n
 		return false;
 	}
 
-	const char *str = kson_object_property_value_get_string_reference(object, name, "vec4");
+	const char *str = kson_object_property_value_get_string_reference(object, name);
 	return string_to_vec4(str, out_value);
 }
 
@@ -1968,7 +1968,7 @@ b8 kson_object_property_value_get_vec3 (const kson_object *object, const char *n
 		return false;
 	}
 
-	const char *str = kson_object_property_value_get_string_reference(object, name, "vec3");
+	const char *str = kson_object_property_value_get_string_reference(object, name);
 	return string_to_vec3(str, out_value);
 }
 
@@ -1977,7 +1977,7 @@ b8 kson_object_property_value_get_vec2 (const kson_object *object, const char *n
 		return false;
 	}
 
-	const char *str = kson_object_property_value_get_string_reference(object, name, "vec2");
+	const char *str = kson_object_property_value_get_string_reference(object, name);
 	return string_to_vec2(str, out_value);
 }
 
@@ -2020,7 +2020,7 @@ b8 kson_object_property_value_get_string_as_kname (const kson_object *object, co
 		return false;
 	}
 
-	const char *str = kson_object_property_value_get_string_reference(object, name, "kname");
+	const char *str = kson_object_property_value_get_string_reference(object, name);
 	if (!str) {
 		return false;
 	}
@@ -2034,7 +2034,7 @@ b8 kson_object_property_value_get_string_as_kstring_id (const kson_object *objec
 		return false;
 	}
 
-	const char *str = kson_object_property_value_get_string_reference(object, name, "kstring_id");
+	const char *str = kson_object_property_value_get_string_reference(object, name);
 	if (!str) {
 		return false;
 	}

@@ -55,6 +55,7 @@ void gamepad_system_shutdown (struct gamepad_system_state *state) {
 }
 
 void gamepad_system_update (struct gamepad_system_state *state, const struct frame_data *p_frame_data) {
+	(void)p_frame_data;
 	if (state) {
 		// NOTE: Test polling here
 #if 0

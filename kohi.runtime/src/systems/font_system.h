@@ -92,8 +92,6 @@ typedef struct font_system_system_font_config {
 	kname resource_name;
 	// The resource name.
 	kname package_name;
-	// The default font size to be used with the system font.
-	u16 default_size;
 } font_system_system_font_config;
 
 /**
@@ -243,10 +241,9 @@ KAPI b8 font_system_system_font_acquire (struct font_system_state *state, kname 
  * @param state A pointer to the font system state.
  * @param resource_name The name of the font resource to load.
  * @param package_name The name of the package containing the resource.
- * @param default_size The default font size. Clamped to an acceptable range.
  * @return True on load success; otherwise false.
  */
-KAPI b8 font_system_system_font_load (struct font_system_state *state, kname resource_name, kname package_name, u16 default_size);
+KAPI b8 font_system_system_font_load (struct font_system_state *state, kname resource_name, kname package_name);
 
 /**
  * @brief Verifies the atlas of the provided system font contains

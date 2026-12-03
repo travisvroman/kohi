@@ -219,6 +219,7 @@ typedef struct kasset_binary_vfs_context {
 } kasset_binary_vfs_context;
 
 static void vfs_on_binary_asset_loaded_callback (struct vfs_state *vfs, vfs_asset_data asset_data) {
+	(void)vfs;
 	kasset_binary_vfs_context *context = asset_data.context;
 	kasset_binary *out_asset = context->asset;
 	out_asset->size = asset_data.size;
@@ -259,7 +260,7 @@ kasset_binary *asset_system_request_binary_from_package (struct asset_system_sta
 
 	vfs_request_info info = {
 		.asset_name = kname_create(name),
-		.package_name = state->default_package_name,
+		.package_name = kname_create(package_name),
 		.is_binary = true,
 		.vfs_callback = vfs_on_binary_asset_loaded_callback,
 		.context = context,
@@ -366,6 +367,7 @@ typedef struct kasset_image_vfs_context {
 } kasset_image_vfs_context;
 
 static void vfs_on_image_asset_loaded_callback (struct vfs_state *vfs, vfs_asset_data asset_data) {
+	(void)vfs;
 	kasset_image_vfs_context *context = asset_data.context;
 	kasset_image *out_asset = context->asset;
 	b8 result = kasset_image_deserialize(asset_data.size, asset_data.bytes, out_asset);
@@ -570,6 +572,7 @@ typedef struct kasset_model_vfs_context {
 } kasset_model_vfs_context;
 
 static void vfs_on_model_asset_loaded_callback (struct vfs_state *vfs, vfs_asset_data asset_data) {
+	(void)vfs;
 	kasset_model_vfs_context *context = asset_data.context;
 	kasset_model *out_asset = context->asset;
 	b8 result = kasset_model_deserialize(asset_data.size, asset_data.bytes, out_asset);
@@ -606,7 +609,7 @@ kasset_model *asset_system_request_model_from_package (struct asset_system_state
 
 	vfs_request_info info = {
 		.asset_name = kname_create(name),
-		.package_name = state->default_package_name,
+		.package_name = kname_create(package_name),
 		.is_binary = true,
 		.vfs_callback = vfs_on_model_asset_loaded_callback,
 		.context = context,
@@ -720,6 +723,7 @@ typedef struct kasset_heightmap_terrain_vfs_context {
 } kasset_heightmap_terrain_vfs_context;
 
 static void vfs_on_heightmap_terrain_asset_loaded_callback (struct vfs_state *vfs, vfs_asset_data asset_data) {
+	(void)vfs;
 	kasset_heightmap_terrain_vfs_context *context = asset_data.context;
 	b8 result = kasset_heightmap_terrain_deserialize(asset_data.text, context->asset);
 	if (!result) {
@@ -753,7 +757,7 @@ kasset_heightmap_terrain *asset_system_request_heightmap_terrain_from_package (s
 
 	vfs_request_info info = {
 		.asset_name = kname_create(name),
-		.package_name = state->default_package_name,
+		.package_name = kname_create(package_name),
 		.is_binary = false,
 		.vfs_callback = vfs_on_heightmap_terrain_asset_loaded_callback,
 		.context = context,
@@ -810,6 +814,7 @@ typedef struct kasset_hf_terrain_vfs_context {
 } kasset_hf_terrain_vfs_context;
 
 static void vfs_on_hf_terrain_asset_loaded_callback (struct vfs_state *vfs, vfs_asset_data asset_data) {
+	(void)vfs;
 	kasset_hf_terrain_vfs_context *context = asset_data.context;
 	kasset_hf_terrain *out_asset = context->asset;
 	b8 result = kasset_hf_terrain_deserialize(asset_data.size, asset_data.bytes, out_asset);
@@ -846,7 +851,7 @@ kasset_hf_terrain *asset_system_request_hf_terrain_from_package (struct asset_sy
 
 	vfs_request_info info = {
 		.asset_name = kname_create(name),
-		.package_name = state->default_package_name,
+		.package_name = kname_create(package_name),
 		.is_binary = true,
 		.vfs_callback = vfs_on_hf_terrain_asset_loaded_callback,
 		.context = context,
@@ -909,6 +914,7 @@ typedef struct kasset_material_vfs_context {
 } kasset_material_vfs_context;
 
 static void vfs_on_material_asset_loaded_callback (struct vfs_state *vfs, vfs_asset_data asset_data) {
+	(void)vfs;
 	kasset_material_vfs_context *context = asset_data.context;
 	b8 result = kasset_material_deserialize(asset_data.text, context->asset);
 	if (!result) {
@@ -946,7 +952,7 @@ kasset_material *asset_system_request_material_from_package (struct asset_system
 
 	vfs_request_info info = {
 		.asset_name = kname_create(name),
-		.package_name = state->default_package_name,
+		.package_name = kname_create(package_name),
 		.is_binary = false,
 		.vfs_callback = vfs_on_material_asset_loaded_callback,
 		.context = context,
@@ -1005,6 +1011,7 @@ typedef struct kasset_audio_vfs_context {
 } kasset_audio_vfs_context;
 
 static void vfs_on_audio_asset_loaded_callback (struct vfs_state *vfs, vfs_asset_data asset_data) {
+	(void)vfs;
 	kasset_audio_vfs_context *context = asset_data.context;
 	b8 result = kasset_audio_deserialize(asset_data.size, asset_data.bytes, context->asset);
 	if (!result) {
@@ -1042,7 +1049,7 @@ kasset_audio *asset_system_request_audio_from_package (struct asset_system_state
 
 	vfs_request_info info = {
 		.asset_name = kname_create(name),
-		.package_name = state->default_package_name,
+		.package_name = kname_create(package_name),
 		.is_binary = true,
 		.vfs_callback = vfs_on_audio_asset_loaded_callback,
 		.context = context,
@@ -1294,6 +1301,7 @@ static b8 vfs_file_written (u16 code, void *sender, void *listener_inst, event_c
 }
 
 static b8 vfs_file_deleted (u16 code, void *sender, void *listener_inst, event_context context) {
+	(void)sender;
 	if (code == EVENT_CODE_VFS_FILE_DELETED_FROM_DISK) {
 		asset_system_state *state = (asset_system_state *)listener_inst;
 

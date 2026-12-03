@@ -53,9 +53,6 @@ struct frame_data;
 typedef struct kmaterial_system_config {
 	/** @brief The maximum number of loaded materials. */
 	u32 max_material_count;
-
-	/** @brief The maximum number of material instances. */
-	u32 max_instance_count;
 } kmaterial_system_config;
 
 typedef enum kmaterial_texture_input {

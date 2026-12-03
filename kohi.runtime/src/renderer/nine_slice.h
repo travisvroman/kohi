@@ -42,7 +42,7 @@ typedef struct nine_slice {
 
 } nine_slice;
 
-KAPI b8 nine_slice_create (const char *name, vec2i size, vec2i atlas_px_size, vec2i atlas_px_min, vec2i atlas_px_max, vec2i corner_px_size, vec2i corner_size, nine_slice *out_nine_slice);
+KAPI b8 nine_slice_create (vec2i size, vec2i atlas_px_size, vec2i atlas_px_min, vec2i atlas_px_max, vec2i corner_px_size, vec2i corner_size, nine_slice *out_nine_slice);
 KAPI void nine_slice_destroy (nine_slice *nslice);
 
 /**

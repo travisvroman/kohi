@@ -53,6 +53,7 @@ static b8 on_exec (console_state *state, const char *exec_text);
 static console_state *state_ptr;
 
 b8 console_initialize (u64 *memory_requirement, struct console_state *state, void *config) {
+	(void)config;
 	*memory_requirement = sizeof(console_state);
 
 	if (!state) {
@@ -627,11 +628,11 @@ static void push_token (ctoken *t, console_parser *parser) {
 }
 
 static void report_warning (const console_parser *parser, const char *message) {
-	KWARN("%s at position %u. (line=%u, char=%u).", parser->position, parser->current_line, parser->current_col);
+	KWARN("%s at position %u. (line=%u, char=%u).", message, parser->position, parser->current_line, parser->current_col);
 }
 
 static void report_error (const console_parser *parser, const char *message) {
-	KERROR("%s at position %u. (line=%u, char=%u).", parser->position, parser->current_line, parser->current_col);
+	KERROR("%s at position %u. (line=%u, char=%u).", message, parser->position, parser->current_line, parser->current_col);
 }
 
 static b8 tokenize_exec (console_parser *parser, const char *source) {
@@ -1053,12 +1054,15 @@ tokenize_cleanup:
 }
 
 static b8 parse_exec (console_state *state, console_parser *parser) {
+	(void)state;
+	(void)parser;
 	// TODO: Parse into a collection of statements. Functions, recursions, etc
 	// will have to come later. In other words, an AST.
 	return true;
 }
 
 static b8 on_exec (console_state *state, const char *exec_text) {
+	(void)state;
 	console_parser parser = {
 		.content = 0,
 		.position = 0,
