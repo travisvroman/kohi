@@ -294,6 +294,7 @@ void clock_setup (void) {
 }
 
 b8 platform_system_startup (u64 *memory_requirement, platform_state *state, platform_system_config *config) {
+	(void)config;
 	*memory_requirement = sizeof(platform_state);
 	if (state == 0) {
 		return true;
@@ -574,14 +575,18 @@ b8 platform_pump_messages (void) {
 }
 
 void *platform_allocate (u64 size, b8 aligned) {
+	(void)aligned;
 	return (void *)HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, size);
 }
 
 void platform_free (const void *block, b8 aligned, u64 size) {
+	(void)aligned;
+	(void)size;
 	HeapFree(GetProcessHeap(), 0, (void *)block);
 }
 
 void platform_console_write (struct platform_state *platform, log_level level, const char *message) {
+	(void)platform;
 	b8 is_error = (level == LOG_LEVEL_ERROR || level == LOG_LEVEL_FATAL);
 	HANDLE console_handle = GetStdHandle(is_error ? STD_ERROR_HANDLE : STD_OUTPUT_HANDLE);
 
@@ -762,6 +767,7 @@ b8 kthread_is_active (kthread *thread) {
 }
 
 void kthread_sleep (kthread *thread, u64 ms) {
+	(void)thread;
 	platform_sleep(ms);
 }
 
@@ -1048,6 +1054,8 @@ static b8 register_watch (
 	platform_filewatcher_file_deleted_callback watcher_deleted_callback,
 	void *watcher_deleted_context,
 	u32 *out_watch_id) {
+
+	(void)is_binary;
 
 	if (!state_ptr || !file_path || !out_watch_id) {
 		if (out_watch_id) {
@@ -1504,6 +1512,7 @@ static wchar_t *utf8_to_utf16 (const char *utf8) {
 }
 
 void platform_clipboard_content_set (kwindow *window, kclipboard_content_type type, u32 size, void *content) {
+	(void)window;
 	if (!OpenClipboard(KNULL)) {
 		return;
 	}
@@ -2248,6 +2257,7 @@ static BOOL CALLBACK count_axes_callback (LPCDIDEVICEOBJECTINSTANCE instance, LP
 }
 
 static BOOL CALLBACK count_buttons_callback (LPCDIDEVICEOBJECTINSTANCE instance, LPVOID context) {
+	(void)instance;
 	platform_gamepad_device *device = context;
 
 	device->button_count++;
@@ -2321,6 +2331,7 @@ static BOOL CALLBACK enum_axes_callback (LPCDIDEVICEOBJECTINSTANCE instance, LPV
 }
 
 static BOOL CALLBACK enum_buttons_callback (LPCDIDEVICEOBJECTINSTANCE instance, LPVOID context) {
+	(void)instance;
 	platform_gamepad_device *device = context;
 
 	device->button_offsets[device->button_count] = DIJOFS_BUTTON(device->button_count);
@@ -2510,6 +2521,7 @@ const DIDATAFORMAT c_dfDIJoystick2 = {
 	dfDIJoystick2};
 
 static BOOL CALLBACK enum_devices_callback (const DIDEVICEINSTANCE *instance, LPVOID context) {
+	(void)context;
 	platform_state *state = state_ptr;
 	b8 buffered = true;
 
