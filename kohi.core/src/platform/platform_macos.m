@@ -511,6 +511,7 @@ static void handle_resize (kwindow *w, u16 width, u16 height) {
 }
 
 b8 platform_system_startup (u64 *memory_requirement, platform_state *state, platform_system_config *config) {
+	(void)config;
 	*memory_requirement = sizeof(platform_state);
 	if (state == 0) {
 		return true;
@@ -554,6 +555,7 @@ b8 platform_system_startup (u64 *memory_requirement, platform_state *state, plat
 }
 
 void platform_system_shutdown (platform_state *state) {
+	(void)state;
 	if (state_ptr) {
 
 		u32 window_count = darray_length(state_ptr->windows);
@@ -807,6 +809,7 @@ b8 platform_pump_messages (void) {
 }
 
 void *platform_allocate (u64 size, b8 aligned) {
+	(void)aligned;
 	void *p = mmap(
 		0,
 		size,
@@ -823,12 +826,14 @@ void *platform_allocate (u64 size, b8 aligned) {
 }
 
 void platform_free (const void *block, b8 aligned, u64 size) {
+	(void)aligned;
 	if (block) {
 		munmap((void *)block, size);
 	}
 }
 
 void platform_console_write (struct platform_state *platform, log_level level, const char *message) {
+	(void)platform;
 	// FATAL,ERROR,WARN,INFO,DEBUG,TRACE
 	const char *colour_strings[] = {"0;41", "1;31", "1;33", "1;32", "1;34", "1;30"};
 	printf("\033[%sm%s\033[0m", colour_strings[level], message);
@@ -948,6 +953,8 @@ static b8 register_watch (
 	platform_filewatcher_file_deleted_callback watcher_deleted_callback,
 	void *watcher_deleted_context,
 	u32 *out_watch_id) {
+
+	(void)is_binary;
 
 	if (!state_ptr || !file_path || !out_watch_id) {
 		if (out_watch_id) {
@@ -1168,6 +1175,7 @@ static int cfstring_to_cstr (CFStringRef str, char *out, size_t out_size) {
 }
 
 b8 is_volume_relevant (const char *mount_point, u64 total_bytes, kdrive_type type) {
+	(void)type;
 	// Ignore tiny volumes
 	if (total_bytes < 1024 * 1024)
 		return false;
@@ -1389,6 +1397,10 @@ void platform_request_clipboard_content (kwindow *window) {
 }
 
 void platform_clipboard_content_set (kwindow *window, kclipboard_content_type type, u32 size, void *content) {
+	(void)window;
+	(void)type;
+	(void)size;
+
 	if (!content) {
 		return;
 	}
@@ -1571,6 +1583,9 @@ static void queue_button_event (platform_gamepad_device *device, f32 timestamp, 
 }
 
 static void on_device_value_changed (void *context, IOReturn result, void *sender, IOHIDValueRef value) {
+	(void)result;
+	(void)sender;
+
 	static mach_timebase_info_data_t timebase_info;
 	if (timebase_info.denom == 0) {
 		mach_timebase_info(&timebase_info);
@@ -1580,7 +1595,7 @@ static void on_device_value_changed (void *context, IOReturn result, void *sende
 	IOHIDElementRef element = IOHIDValueGetElement(value);
 	IOHIDElementCookie cookie = IOHIDElementGetCookie(element);
 
-	f64 timestamp_64 = IOHIDValueGetTimeStamp(value) * timebase_info.numer / timebase_info.denom * 0.000000001;
+	f64 timestamp_64 = (f64)IOHIDValueGetTimeStamp(value) * timebase_info.numer / timebase_info.denom * 0.000000001;
 	f32 timestamp = (f32)timestamp_64;
 
 	// Handle axis updates
@@ -1748,6 +1763,10 @@ static platform_gamepad_connection_type IOHIDDeviceGetConnectionType (IOHIDDevic
 }
 
 static void on_device_matched (void *context, IOReturn result, void *sender, IOHIDDeviceRef device_ref) {
+	(void)context;
+	(void)result;
+	(void)sender;
+
 	platform_state *state = state_ptr;
 	platform_gamepad_device *device = KALLOC_TYPE(platform_gamepad_device, MEMORY_TAG_PLATFORM);
 	device->device_id = state->gamepad_state->next_device_id++;
@@ -1846,7 +1865,11 @@ static void cleanup_gamepad_device (platform_gamepad_device *device) {
 }
 
 static void on_device_removed (void *context, IOReturn result, void *sender, IOHIDDeviceRef device_ref) {
+	(void)context;
+	(void)result;
 	u32 len = darray_length(state_ptr->gamepad_state->devices);
+
+	(void)sender;
 	for (u32 i = 0; i < len; ++i) {
 		if (state_ptr->gamepad_state->devices[i]->device_ref == device_ref) {
 			if (state_ptr->gamepad_callbacks.on_detached) {
@@ -2617,6 +2640,8 @@ static void handle_modifier_keys (u32 ns_keycode, u32 modifier_flags) {
 }
 
 static gamepad_axis gamepad_get_axis_microsoft (u16 product_id, u8 axis_id, platform_gamepad_connection_type connection_type) {
+	(void)connection_type;
+
 	switch (product_id) {
 	default:
 	case GAMEPAD_PRODUCT_ID_XBOX_CONTROLLER:
@@ -2736,6 +2761,8 @@ static gamepad_axis gamepad_get_axis_sony (u16 product_id, u8 axis_id, platform_
 }
 
 static gamepad_axis gamepad_get_axis_nintendo (u16 product_id, u8 axis_id, platform_gamepad_connection_type connection_type) {
+	(void)connection_type;
+
 	switch (product_id) {
 	default:
 		switch (axis_id) {
@@ -2762,6 +2789,8 @@ static gamepad_axis gamepad_get_axis_nintendo (u16 product_id, u8 axis_id, platf
 }
 
 static gamepad_axis gamepad_get_axis_default (u16 product_id, u8 axis_id, platform_gamepad_connection_type connection_type) {
+	(void)connection_type;
+
 	switch (product_id) {
 	default:
 		switch (axis_id) {
@@ -2788,6 +2817,8 @@ static gamepad_axis gamepad_get_axis_default (u16 product_id, u8 axis_id, platfo
 }
 
 static gamepad_button gamepad_get_button_microsoft (u16 product_id, u8 button_id, platform_gamepad_connection_type connection_type) {
+	(void)connection_type;
+
 	switch (product_id) {
 	default:
 	case GAMEPAD_PRODUCT_ID_XBOX_CONTROLLER:
@@ -2841,6 +2872,8 @@ static gamepad_button gamepad_get_button_microsoft (u16 product_id, u8 button_id
 }
 
 static gamepad_button gamepad_get_button_sony (u16 product_id, u8 button_id, platform_gamepad_connection_type connection_type) {
+	(void)connection_type;
+
 	switch (product_id) {
 	case GAMEPAD_PRODUCT_ID_PS_CLASSIC_CONTROLLER:
 	case GAMEPAD_PRODUCT_ID_PS3_CONTROLLER:
@@ -2927,6 +2960,8 @@ static gamepad_button gamepad_get_button_sony (u16 product_id, u8 button_id, pla
 }
 
 static gamepad_button gamepad_get_button_nintendo (u16 product_id, u8 button_id, platform_gamepad_connection_type connection_type) {
+	(void)connection_type;
+
 	switch (product_id) {
 
 	default:
@@ -2971,6 +3006,8 @@ static gamepad_button gamepad_get_button_nintendo (u16 product_id, u8 button_id,
 }
 
 static gamepad_button gamepad_get_button_default (u16 product_id, u8 button_id, platform_gamepad_connection_type connection_type) {
+	(void)connection_type;
+
 	switch (product_id) {
 
 	default:

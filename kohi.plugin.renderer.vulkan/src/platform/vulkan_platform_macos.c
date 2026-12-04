@@ -73,6 +73,10 @@ b8 vulkan_platform_create_vulkan_surface (vulkan_context *context, struct kwindo
 }
 
 b8 vulkan_platform_presentation_support (vulkan_context *context, VkPhysicalDevice physical_device, u32 queue_family_index) {
+	(void)context;
+	(void)physical_device;
+	(void)queue_family_index;
+
 	// NOTE: According to the Vulkan spec this must always be supported for all devices.
 	// https://registry.khronos.org/vulkan/specs/1.3-extensions/html/chap34.html#_querying_for_wsi_support
 	// 34.4.10. macOS Platform
