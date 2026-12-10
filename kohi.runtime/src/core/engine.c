@@ -873,6 +873,14 @@ b8 engine_run (application *app) {
 			// because we don't want or have timeline data in the frame_data struct any longer.
 			ktimeline_system_update(engine_state->systems.timeline_system, delta);
 
+			ktimeline engine_timeline = ktimeline_system_get_engine();
+			engine_state->p_frame_data.engine_total_time = ktimeline_system_total_get(engine_timeline);
+			engine_state->p_frame_data.engine_delta_time = ktimeline_system_delta_get(engine_timeline);
+
+			ktimeline game_timeline = ktimeline_system_get_game();
+			engine_state->p_frame_data.game_total_time = ktimeline_system_total_get(game_timeline);
+			engine_state->p_frame_data.game_delta_time = ktimeline_system_delta_get(game_timeline);
+
 			kmodel_system_update(engine_state->systems.model_system, delta, &engine_state->p_frame_data);
 
 			// update metrics

@@ -16,7 +16,7 @@
 #define BVH_PADDING 0.1f
 
 // Uncomment the below line if wanting to trace BVH selection, etc.
-#define BVH_TRACE 1
+#define BVH_TRACE 0
 
 #if BVH_TRACE
 #	include <strings/kstring.h>

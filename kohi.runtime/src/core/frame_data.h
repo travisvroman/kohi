@@ -58,4 +58,10 @@ typedef struct frame_data {
 	struct kforward_renderer_render_data *render_data;
 
 	frame_metrics_data metrics;
+
+	f32 engine_total_time;
+	f32 engine_delta_time;
+
+	f32 game_total_time;
+	f32 game_delta_time;
 } frame_data;

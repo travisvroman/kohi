@@ -1,4 +1,4 @@
-/**
+/**kmath
  * @file kmath.h
  * @author Travis Vroman (travis@kohiengine.com)
  * @brief This file contains definitions for various important constant values
@@ -754,7 +754,7 @@ KINLINE vec4 vec3_to_vec4 (vec3 vector, f32 w) {
  * 0.0f.
  */
 #define vec3_zero() \
-	(vec3) { 0.0f, 0.0f, 0.0f }
+	(vec3){0.0f, 0.0f, 0.0f}
 
 /**
  * @brief Creates and returns a 3-component vector with all components set
