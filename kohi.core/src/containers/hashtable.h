@@ -1,6 +1,6 @@
 /**
  * @file hashtable.h
- * @authors Travis Vroman (travis@kohiengine.com), Nyvyme (mixagame228@gmail.com)
+ * @authors Travis Vroman (travis@kohiengine.com), Nyvyme (nyvyme.noware@gmail.com)
  * @brief This file contains the hashtable implementation.
  * @version 2.0
  * @date 2026-11-11
