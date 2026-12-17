@@ -424,6 +424,16 @@ typedef struct extents_2d {
 } extents_2d;
 
 /**
+ * @brief Represents the extents of a 2d object using unsigned ints.
+ */
+typedef struct uextents_2d {
+	/** @brief The minimum extents of the object. */
+	uvec2 min;
+	/** @brief The maximum extents of the object. */
+	uvec2 max;
+} uextents_2d;
+
+/**
  * @brief Represents the extents of a 3d object.
  */
 typedef struct extents_3d {

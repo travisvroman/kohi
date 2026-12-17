@@ -465,6 +465,17 @@ KINLINE vec2 vec2_add (vec2 vector_0, vec2 vector_1) {
 }
 
 /**
+ * @brief Adds scalar s to vector_0 and returns a copy of the result.
+ *
+ * @param vector_0 The first vector.
+ * @param s The scalar to be used.
+ * @return The resulting vector.
+ */
+KINLINE vec2 vec2_add_scalar (vec2 vector_0, f32 s) {
+	return (vec2){vector_0.x + s, vector_0.y + s};
+}
+
+/**
  * @brief Subtracts vector_1 from vector_0 and returns a copy of the result.
  *
  * @param vector_0 The first vector.
@@ -473,6 +484,17 @@ KINLINE vec2 vec2_add (vec2 vector_0, vec2 vector_1) {
  */
 KINLINE vec2 vec2_sub (vec2 vector_0, vec2 vector_1) {
 	return (vec2){vector_0.x - vector_1.x, vector_0.y - vector_1.y};
+}
+
+/**
+ * @brief Subtracts scalar s from vector_0 and returns a copy of the result.
+ *
+ * @param vector_0 The first vector.
+ * @param s The scalar to be used.
+ * @return The resulting vector.
+ */
+KINLINE vec2 vec2_sub_scalar (vec2 vector_0, f32 s) {
+	return (vec2){vector_0.x - s, vector_0.y - s};
 }
 
 /**

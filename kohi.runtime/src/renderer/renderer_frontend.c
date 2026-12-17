@@ -278,7 +278,7 @@ b8 renderer_system_initialize (u64 *memory_requirement, renderer_system_state *s
 
 	// Standard vertex buffer
 	// TODO: make this configurable.
-	const u64 standard_vertex_buffer_size = MEBIBYTES(100);
+	const u64 standard_vertex_buffer_size = MEBIBYTES(200);
 	state->standard_vertex_buffer = renderer_renderbuffer_create(state, kname_create(KRENDERBUFFER_NAME_VERTEX_STANDARD), RENDERBUFFER_TYPE_VERTEX, standard_vertex_buffer_size, RENDERBUFFER_TRACK_TYPE_FREELIST, RENDERBUFFER_FLAG_NONE);
 	if (state->standard_vertex_buffer == KRENDERBUFFER_INVALID) {
 		KERROR("Error creating standard vertex buffer.");
@@ -287,7 +287,7 @@ b8 renderer_system_initialize (u64 *memory_requirement, renderer_system_state *s
 
 	// Geometry index buffer
 	// TODO: Make this configurable.
-	const u64 index_buffer_size = MEBIBYTES(50);
+	const u64 index_buffer_size = MEBIBYTES(100);
 	state->geometry_index_buffer = renderer_renderbuffer_create(state, kname_create(KRENDERBUFFER_NAME_INDEX_STANDARD), RENDERBUFFER_TYPE_INDEX, index_buffer_size, RENDERBUFFER_TRACK_TYPE_FREELIST, RENDERBUFFER_FLAG_NONE);
 	if (state->geometry_index_buffer == KRENDERBUFFER_INVALID) {
 		KERROR("Error creating index buffer.");
